@@ -156,7 +156,7 @@ namespace FixFlow
                 DatabaseHelper.FromDbDate(reader.GetString(3)),
                 reader.GetString(4));
             job.RepairID = reader.GetInt32(0);
-            job.Status = reader.GetString(5);
+            job.LoadPersistedStatus(reader.GetString(5));
             return job;
         }
 
