@@ -24,5 +24,11 @@ namespace FixFlow
             ProblemDescription = problemDescription.Trim();
             Status = "Received";
         }
+
+        // Used by the repository to restore the status saved in the database
+        public void LoadPersistedStatus(string status)
+        {
+            Status = status;
+        }
     }
 }
