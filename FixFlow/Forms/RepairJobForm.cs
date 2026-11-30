@@ -15,6 +15,11 @@ namespace FixFlow
         public RepairJobForm()
         {
             InitializeComponent();
+            ResponsiveLayout.ApplyShell(this, pnlSidebar, pnlRepairJobTitle, btnExit,
+                btnDashboard, btnCustomers, btnDevices, btnRepairJobs, btnPayments, btnHistory);
+            ResponsiveLayout.StretchWidth(pnlRepairJobDetails, txtDiagnosis, txtRepairNotes);
+            ResponsiveLayout.PinRight(btnClear);
+            ResponsiveLayout.FillGrid(dgvRepairJobs);
             ActionButtonIcons.Apply(btnUpdate, ButtonIconType.Update);
             ActionButtonIcons.Apply(btnClear, ButtonIconType.Clear);
             ActionButtonIcons.Apply(btnSaveDetails, ButtonIconType.SaveDetails);

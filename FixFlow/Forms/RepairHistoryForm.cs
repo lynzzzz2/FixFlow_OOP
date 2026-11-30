@@ -10,6 +10,11 @@ namespace FixFlow
         public RepairHistoryForm()
         {
             InitializeComponent();
+            ResponsiveLayout.ApplyShell(this, pnlSidebar, pnlHistoryTitle, btnExit,
+                btnDashboard, btnCustomers, btnDevices, btnRepairJobs, btnPayments, btnHistory);
+            ResponsiveLayout.StretchWidth(txtSearch, cboStatusFilter);
+            ResponsiveLayout.PinRight(btnSearch, btnClear);
+            ResponsiveLayout.FillGrid(dgvRepairHistory);
             ActionButtonIcons.Apply(btnClear, ButtonIconType.Clear);
             ActionButtonIcons.Apply(btnReset, ButtonIconType.Reset);
             ActionButtonIcons.Apply(btnViewReceipt, ButtonIconType.ViewReceipt);

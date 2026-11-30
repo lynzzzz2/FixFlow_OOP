@@ -13,6 +13,11 @@ namespace FixFlow
         public CustomerForm()
         {
             InitializeComponent();
+            ResponsiveLayout.ApplyShell(this, pnlSidebar, pnlCustomerTitle, btnExit,
+                btnDashboard, btnCustomers, btnDevices, btnRepairJobs, btnPayments, btnHistory);
+            ResponsiveLayout.StretchWidth(pnlCustomerInfo, txtSearch);
+            ResponsiveLayout.PinRight(btnSearch, btnClear);
+            ResponsiveLayout.FillGrid(dgvCustomers);
 
             ActionButtonIcons.Apply(btnSearch, ButtonIconType.Search);
             ActionButtonIcons.Apply(btnAdd, ButtonIconType.Add);

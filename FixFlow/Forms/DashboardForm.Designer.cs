@@ -27,21 +27,21 @@ namespace FixFlow
             btnPayments = new Button();
             btnHistory = new Button();
             btnExit = new Button();
-            pnlCustomerTitle = new Panel();
-            lblDashboardTL = new Label();
             lblTotalDevices = new Label();
             lblRecentJobs = new Label();
-            pnlTDashboard = new Panel();
-            lblRepairs = new Label();
-            lblRelease = new Label();
-            lblTCustomers = new Label();
-            lblBalance = new Label();
-            txtRelease = new TextBox();
-            txtRepairs = new TextBox();
-            txtTDevices = new TextBox();
-            lblTDevices = new Label();
-            txtBalance = new TextBox();
+            lblDashboardTL = new Label();
+            pnlCustomerTitle = new Panel();
             txtTCustomers = new TextBox();
+            txtBalance = new TextBox();
+            lblTDevices = new Label();
+            txtTDevices = new TextBox();
+            txtRepairs = new TextBox();
+            txtRelease = new TextBox();
+            lblBalance = new Label();
+            lblTCustomers = new Label();
+            lblRelease = new Label();
+            lblRepairs = new Label();
+            pnlTDashboard = new Panel();
             dataGridView1 = new DataGridView();
             pnlSidebar.SuspendLayout();
             pnlCustomerTitle.SuspendLayout();
@@ -75,7 +75,7 @@ namespace FixFlow
             lblTitle.ForeColor = Color.White;
             lblTitle.Location = new Point(26, 26);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(139, 30);
+            lblTitle.Size = new Size(176, 38);
             lblTitle.TabIndex = 21;
             lblTitle.Text = "FixFlow";
             lblTitle.Click += lblTitle_Click;
@@ -190,29 +190,6 @@ namespace FixFlow
             btnExit.UseVisualStyleBackColor = false;
             btnExit.Click += btnExit_Click;
             // 
-            // pnlCustomerTitle
-            // 
-            pnlCustomerTitle.BackColor = Color.FromArgb(0, 0, 64);
-            pnlCustomerTitle.Controls.Add(lblDashboardTL);
-            pnlCustomerTitle.Location = new Point(224, 12);
-            pnlCustomerTitle.Name = "pnlCustomerTitle";
-            pnlCustomerTitle.Size = new Size(824, 59);
-            pnlCustomerTitle.TabIndex = 22;
-            pnlCustomerTitle.Paint += pnlCustomerTitle_Paint;
-            // 
-            // lblDashboardTL
-            // 
-            lblDashboardTL.AutoSize = true;
-            lblDashboardTL.BackColor = Color.FromArgb(0, 0, 64);
-            lblDashboardTL.Font = new Font("Copperplate Gothic Bold", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblDashboardTL.ForeColor = Color.White;
-            lblDashboardTL.Location = new Point(56, 11);
-            lblDashboardTL.Name = "lblDashboardTL";
-            lblDashboardTL.Size = new Size(199, 33);
-            lblDashboardTL.TabIndex = 17;
-            lblDashboardTL.Text = "Dashboard";
-            lblDashboardTL.Click += lblDashboardTL_Click_1;
-            // 
             // lblTotalDevices
             // 
             lblTotalDevices.Location = new Point(0, 0);
@@ -228,10 +205,138 @@ namespace FixFlow
             lblRecentJobs.ForeColor = Color.DarkBlue;
             lblRecentJobs.Location = new Point(280, 284);
             lblRecentJobs.Name = "lblRecentJobs";
-            lblRecentJobs.Size = new Size(218, 21);
+            lblRecentJobs.Size = new Size(275, 26);
             lblRecentJobs.TabIndex = 16;
             lblRecentJobs.Text = "Recent Repair Jobs";
             lblRecentJobs.Click += lblRecentJobs_Click;
+            // 
+            // lblDashboardTL
+            // 
+            lblDashboardTL.AutoSize = true;
+            lblDashboardTL.BackColor = Color.FromArgb(0, 0, 64);
+            lblDashboardTL.Font = new Font("Copperplate Gothic Bold", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblDashboardTL.ForeColor = Color.White;
+            lblDashboardTL.Location = new Point(56, 11);
+            lblDashboardTL.Name = "lblDashboardTL";
+            lblDashboardTL.Size = new Size(253, 41);
+            lblDashboardTL.TabIndex = 17;
+            lblDashboardTL.Text = "Dashboard";
+            lblDashboardTL.Click += lblDashboardTL_Click_1;
+            // 
+            // pnlCustomerTitle
+            // 
+            pnlCustomerTitle.BackColor = Color.FromArgb(0, 0, 64);
+            pnlCustomerTitle.Controls.Add(lblDashboardTL);
+            pnlCustomerTitle.Dock = DockStyle.Top;
+            pnlCustomerTitle.Location = new Point(250, 0);
+            pnlCustomerTitle.Name = "pnlCustomerTitle";
+            pnlCustomerTitle.Size = new Size(784, 59);
+            pnlCustomerTitle.TabIndex = 22;
+            pnlCustomerTitle.Paint += pnlCustomerTitle_Paint;
+            // 
+            // txtTCustomers
+            // 
+            txtTCustomers.Location = new Point(240, 12);
+            txtTCustomers.Name = "txtTCustomers";
+            txtTCustomers.Size = new Size(200, 30);
+            txtTCustomers.TabIndex = 2;
+            txtTCustomers.TextChanged += txtTCustomers_TextChanged;
+            // 
+            // txtBalance
+            // 
+            txtBalance.Location = new Point(240, 137);
+            txtBalance.Name = "txtBalance";
+            txtBalance.Size = new Size(200, 30);
+            txtBalance.TabIndex = 11;
+            txtBalance.TextChanged += txtBalance_TextChanged;
+            // 
+            // lblTDevices
+            // 
+            lblTDevices.AutoSize = true;
+            lblTDevices.BackColor = Color.Transparent;
+            lblTDevices.Font = new Font("Copperplate Gothic Bold", 12F);
+            lblTDevices.ForeColor = Color.DarkBlue;
+            lblTDevices.Location = new Point(23, 46);
+            lblTDevices.Name = "lblTDevices";
+            lblTDevices.Size = new Size(166, 23);
+            lblTDevices.TabIndex = 3;
+            lblTDevices.Text = "Total Devices";
+            // 
+            // txtTDevices
+            // 
+            txtTDevices.Location = new Point(240, 43);
+            txtTDevices.Name = "txtTDevices";
+            txtTDevices.Size = new Size(200, 30);
+            txtTDevices.TabIndex = 12;
+            txtTDevices.TextChanged += txtTDevices_TextChanged;
+            // 
+            // txtRepairs
+            // 
+            txtRepairs.Location = new Point(240, 74);
+            txtRepairs.Name = "txtRepairs";
+            txtRepairs.Size = new Size(200, 30);
+            txtRepairs.TabIndex = 13;
+            txtRepairs.TextChanged += txtRepairs_TextChanged;
+            // 
+            // txtRelease
+            // 
+            txtRelease.Location = new Point(240, 105);
+            txtRelease.Name = "txtRelease";
+            txtRelease.Size = new Size(200, 30);
+            txtRelease.TabIndex = 14;
+            txtRelease.TextChanged += txtRelease_TextChanged;
+            // 
+            // lblBalance
+            // 
+            lblBalance.AutoSize = true;
+            lblBalance.BackColor = Color.Transparent;
+            lblBalance.Font = new Font("Copperplate Gothic Bold", 12F);
+            lblBalance.ForeColor = Color.DarkBlue;
+            lblBalance.Location = new Point(23, 140);
+            lblBalance.Name = "lblBalance";
+            lblBalance.Size = new Size(258, 23);
+            lblBalance.TabIndex = 15;
+            lblBalance.Text = "Total Unpaid Balance";
+            lblBalance.Click += lblBalance_Click;
+            // 
+            // lblTCustomers
+            // 
+            lblTCustomers.AutoSize = true;
+            lblTCustomers.BackColor = Color.Transparent;
+            lblTCustomers.Font = new Font("Copperplate Gothic Bold", 12F);
+            lblTCustomers.ForeColor = Color.DarkBlue;
+            lblTCustomers.Location = new Point(23, 15);
+            lblTCustomers.Name = "lblTCustomers";
+            lblTCustomers.Size = new Size(201, 23);
+            lblTCustomers.TabIndex = 16;
+            lblTCustomers.Text = "Total Customers";
+            lblTCustomers.Click += lblTCustomers_Click;
+            // 
+            // lblRelease
+            // 
+            lblRelease.AutoSize = true;
+            lblRelease.BackColor = Color.Transparent;
+            lblRelease.Font = new Font("Copperplate Gothic Bold", 12F);
+            lblRelease.ForeColor = Color.DarkBlue;
+            lblRelease.Location = new Point(23, 108);
+            lblRelease.Name = "lblRelease";
+            lblRelease.Size = new Size(221, 23);
+            lblRelease.TabIndex = 17;
+            lblRelease.Text = "Ready for Release";
+            lblRelease.Click += lblRelease_Click;
+            // 
+            // lblRepairs
+            // 
+            lblRepairs.AutoSize = true;
+            lblRepairs.BackColor = Color.Transparent;
+            lblRepairs.Font = new Font("Copperplate Gothic Bold", 12F);
+            lblRepairs.ForeColor = Color.DarkBlue;
+            lblRepairs.Location = new Point(23, 77);
+            lblRepairs.Name = "lblRepairs";
+            lblRepairs.Size = new Size(176, 23);
+            lblRepairs.TabIndex = 18;
+            lblRepairs.Text = "Active Repairs";
+            lblRepairs.Click += lblRepairs_Click;
             // 
             // pnlTDashboard
             // 
@@ -254,128 +359,27 @@ namespace FixFlow
             pnlTDashboard.TabIndex = 23;
             pnlTDashboard.Paint += pnlTDashboard_Paint;
             // 
-            // lblRepairs
-            // 
-            lblRepairs.AutoSize = true;
-            lblRepairs.BackColor = Color.Transparent;
-            lblRepairs.Font = new Font("Copperplate Gothic Bold", 12F);
-            lblRepairs.ForeColor = Color.DarkBlue;
-            lblRepairs.Location = new Point(23, 77);
-            lblRepairs.Name = "lblRepairs";
-            lblRepairs.Size = new Size(140, 18);
-            lblRepairs.TabIndex = 18;
-            lblRepairs.Text = "Active Repairs";
-            lblRepairs.Click += lblRepairs_Click;
-            // 
-            // lblRelease
-            // 
-            lblRelease.AutoSize = true;
-            lblRelease.BackColor = Color.Transparent;
-            lblRelease.Font = new Font("Copperplate Gothic Bold", 12F);
-            lblRelease.ForeColor = Color.DarkBlue;
-            lblRelease.Location = new Point(23, 108);
-            lblRelease.Name = "lblRelease";
-            lblRelease.Size = new Size(176, 18);
-            lblRelease.TabIndex = 17;
-            lblRelease.Text = "Ready for Release";
-            lblRelease.Click += lblRelease_Click;
-            // 
-            // lblTCustomers
-            // 
-            lblTCustomers.AutoSize = true;
-            lblTCustomers.BackColor = Color.Transparent;
-            lblTCustomers.Font = new Font("Copperplate Gothic Bold", 12F);
-            lblTCustomers.ForeColor = Color.DarkBlue;
-            lblTCustomers.Location = new Point(23, 15);
-            lblTCustomers.Name = "lblTCustomers";
-            lblTCustomers.Size = new Size(161, 18);
-            lblTCustomers.TabIndex = 16;
-            lblTCustomers.Text = "Total Customers";
-            lblTCustomers.Click += lblTCustomers_Click;
-            // 
-            // lblBalance
-            // 
-            lblBalance.AutoSize = true;
-            lblBalance.BackColor = Color.Transparent;
-            lblBalance.Font = new Font("Copperplate Gothic Bold", 12F);
-            lblBalance.ForeColor = Color.DarkBlue;
-            lblBalance.Location = new Point(23, 140);
-            lblBalance.Name = "lblBalance";
-            lblBalance.Size = new Size(206, 18);
-            lblBalance.TabIndex = 15;
-            lblBalance.Text = "Total Unpaid Balance";
-            lblBalance.Click += lblBalance_Click;
-            // 
-            // txtRelease
-            // 
-            txtRelease.Location = new Point(240, 105);
-            txtRelease.Name = "txtRelease";
-            txtRelease.Size = new Size(200, 25);
-            txtRelease.TabIndex = 14;
-            txtRelease.TextChanged += txtRelease_TextChanged;
-            // 
-            // txtRepairs
-            // 
-            txtRepairs.Location = new Point(240, 74);
-            txtRepairs.Name = "txtRepairs";
-            txtRepairs.Size = new Size(200, 25);
-            txtRepairs.TabIndex = 13;
-            txtRepairs.TextChanged += txtRepairs_TextChanged;
-            // 
-            // txtTDevices
-            // 
-            txtTDevices.Location = new Point(240, 43);
-            txtTDevices.Name = "txtTDevices";
-            txtTDevices.Size = new Size(200, 25);
-            txtTDevices.TabIndex = 12;
-            txtTDevices.TextChanged += txtTDevices_TextChanged;
-            // 
-            // lblTDevices
-            // 
-            lblTDevices.AutoSize = true;
-            lblTDevices.BackColor = Color.Transparent;
-            lblTDevices.Font = new Font("Copperplate Gothic Bold", 12F);
-            lblTDevices.ForeColor = Color.DarkBlue;
-            lblTDevices.Location = new Point(23, 46);
-            lblTDevices.Name = "lblTDevices";
-            lblTDevices.Size = new Size(132, 18);
-            lblTDevices.TabIndex = 3;
-            lblTDevices.Text = "Total Devices";
-            // 
-            // txtBalance
-            // 
-            txtBalance.Location = new Point(240, 137);
-            txtBalance.Name = "txtBalance";
-            txtBalance.Size = new Size(200, 25);
-            txtBalance.TabIndex = 11;
-            txtBalance.TextChanged += txtBalance_TextChanged;
-            // 
-            // txtTCustomers
-            // 
-            txtTCustomers.Location = new Point(240, 12);
-            txtTCustomers.Name = "txtTCustomers";
-            txtTCustomers.Size = new Size(200, 25);
-            txtTCustomers.TabIndex = 2;
-            txtTCustomers.TextChanged += txtTCustomers_TextChanged;
-            // 
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Location = new Point(280, 308);
             dataGridView1.Name = "dataGridView1";
+            dataGridView1.RowHeadersWidth = 51;
             dataGridView1.Size = new Size(721, 245);
             dataGridView1.TabIndex = 24;
             // 
             // DashboardForm
             // 
+            AutoScaleDimensions = new SizeF(120F, 120F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(245, 247, 250);
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             ClientSize = new Size(1034, 591);
             Controls.Add(dataGridView1);
             Controls.Add(pnlTDashboard);
             Controls.Add(lblRecentJobs);
-            Controls.Add(pnlSidebar);
             Controls.Add(pnlCustomerTitle);
+            Controls.Add(pnlSidebar);
             Font = new Font("Segoe UI", 10F);
             MinimumSize = new Size(800, 500);
             Name = "DashboardForm";
@@ -401,22 +405,22 @@ namespace FixFlow
         private Button btnPayments;
         private Button btnHistory;
         private Button btnExit;
-        private Panel pnlCustomerTitle;
         private Label lblCustomerTL;
-        private Panel pnlTDashboard;
-        private Label lblBalance;
         private Label lblTotalDevices;
         private Label lblRecentJobs;
-        private Label lblTDevices;
-        private TextBox txtRelease;
-        private TextBox txtRepairs;
-        private TextBox txtTDevices;
-        private TextBox txtBalance;
-        private TextBox txtTCustomers;
-        private DataGridView dataGridView1;
-        private Label lblTCustomers;
         private Label lblDashboardTL;
-        private Label lblRepairs;
+        private Panel pnlCustomerTitle;
+        private TextBox txtTCustomers;
+        private TextBox txtBalance;
+        private Label lblTDevices;
+        private TextBox txtTDevices;
+        private TextBox txtRepairs;
+        private TextBox txtRelease;
+        private Label lblBalance;
+        private Label lblTCustomers;
         private Label lblRelease;
+        private Label lblRepairs;
+        private Panel pnlTDashboard;
+        private DataGridView dataGridView1;
     }
 }

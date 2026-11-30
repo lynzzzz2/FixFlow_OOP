@@ -14,6 +14,10 @@ namespace FixFlow
         public PaymentForm()
         {
             InitializeComponent();
+            ResponsiveLayout.ApplyShell(this, pnlSidebar, pnlPaymentTitle, btnExit,
+                btnDashboard, btnCustomers, btnDevices, btnRepairJobs, btnPayments, btnHistory);
+            ResponsiveLayout.PinRight(pnlPaymentEntry, btnAdd, btnClear, btnSaveCost, btnRelease);
+            ResponsiveLayout.FillGrid(dgvPayments);
             ActionButtonIcons.Apply(btnAdd, ButtonIconType.RecordPayment);
             ActionButtonIcons.Apply(btnClear, ButtonIconType.Clear);
             ActionButtonIcons.Apply(btnSaveCost, ButtonIconType.SaveCost);

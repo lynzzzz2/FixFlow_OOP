@@ -13,6 +13,11 @@ namespace FixFlow
         public DeviceForm()
         {
             InitializeComponent();
+            ResponsiveLayout.ApplyShell(this, pnlSidebar, pnlDeviceTitle, btnExit,
+                btnDashboard, btnCustomers, btnDevices, btnRepairJobs, btnPayments, btnHistory);
+            ResponsiveLayout.StretchWidth(pnlDeviceDetails, txtSearch, txtDeviceSummary);
+            ResponsiveLayout.PinRight(btnSearch, btnClear);
+            ResponsiveLayout.FillGrid(dgvDevices);
 
             ActionButtonIcons.Apply(btnAdd, ButtonIconType.Add);
             ActionButtonIcons.Apply(btnUpdate, ButtonIconType.Update);
