@@ -76,27 +76,27 @@ namespace FixFlow
                     nameof(newStatus));
             }
 
-            _status = newStatus;
+            _status = newStatus.Trim();
         }
 
-        // The repository uses this only when materializing a status already stored in the database.
+        // Used only by the repository when loading a status already stored in the database.
         internal void LoadPersistedStatus(string status)
         {
-            if (!Array.Exists(RepairStatusService.AllStatuses, item => item == status))
+            bool isValid = false;
+
+            foreach (string validStatus in RepairStatusService.AllStatuses)
+            {
+                if (string.Equals(validStatus, status, StringComparison.Ordinal))
+                {
+                    isValid = true;
+                    break;
+                }
+            }
+
+            if (!isValid)
                 throw new ArgumentException("The stored repair status is invalid.", nameof(status));
+
             _status = status;
-        }
-
-        // Used by the repository to restore the status saved in the database
-        public void LoadPersistedStatus(string status)
-        {
-            Status = status;
-        }
-
-        // Used by the repository to restore the status saved in the database
-        public void LoadPersistedStatus(string status)
-        {
-            Status = status;
         }
     }
 }
