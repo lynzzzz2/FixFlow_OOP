@@ -4,28 +4,75 @@ namespace FixFlow
 {
     public abstract class Device
     {
-        public int DeviceID { get; set; }
-        public int CustomerID { get; set; }
-        public string Brand { get; set; }
-        public string Model { get; set; }
-        public string? SerialNumber { get; set; }
-        public string? ConditionNote { get; set; }
+        private int _deviceID;
+        private int _customerID;
+        private string _brand = "";
+        private string _model = "";
+        private string? _serialNumber;
+        private string? _conditionNote;
+
+        public int DeviceID
+        {
+            get => _deviceID;
+            set => _deviceID = value >= 0
+                ? value
+                : throw new ArgumentException("Device ID cannot be negative.");
+        }
+
+        public int CustomerID
+        {
+            get => _customerID;
+            set => _customerID = value > 0
+                ? value
+                : throw new ArgumentException("A customer must be selected.");
+        }
+
+        public string Brand
+        {
+            get => _brand;
+            set => _brand = RequiredText(value, nameof(Brand));
+        }
+
+        public string Model
+        {
+            get => _model;
+            set => _model = RequiredText(value, nameof(Model));
+        }
+
+        public string? SerialNumber
+        {
+            get => _serialNumber;
+            set => _serialNumber = TrimOrNull(value);
+        }
+
+        public string? ConditionNote
+        {
+            get => _conditionNote;
+            set => _conditionNote = TrimOrNull(value);
+        }
 
         protected Device(int customerId, string brand, string model, string? serialNumber, string? conditionNote)
         {
-            if (customerId <= 0) throw new ArgumentException("A customer must be selected.");
-            if (string.IsNullOrWhiteSpace(brand) || string.IsNullOrWhiteSpace(model))
-                throw new ArgumentException("Brand and model are required.");
             CustomerID = customerId;
-            Brand = brand.Trim();
-            Model = model.Trim();
-            SerialNumber = serialNumber?.Trim();
-            ConditionNote = conditionNote?.Trim();
+            Brand = brand;
+            Model = model;
+            SerialNumber = serialNumber;
+            ConditionNote = conditionNote;
         }
 
         public abstract string GetDeviceType();
 
         public virtual string GetDeviceSummary() => $"{GetDeviceType()} - {Brand} {Model}";
+
+        private static string RequiredText(string? value, string propertyName)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException($"{propertyName} is required.", propertyName);
+            return value.Trim();
+        }
+
+        private static string? TrimOrNull(string? value) =>
+            string.IsNullOrWhiteSpace(value) ? null : value.Trim();
     }
 
     public class Laptop : Device
