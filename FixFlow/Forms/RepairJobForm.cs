@@ -24,6 +24,7 @@ namespace FixFlow
             ActionButtonIcons.Apply(btnClear, ButtonIconType.Clear);
             ActionButtonIcons.Apply(btnSaveDetails, ButtonIconType.SaveDetails);
             ActionButtonIcons.Apply(btnCreate, ButtonIconType.Create);
+            ActionButtonIcons.Apply(btnUpdateStatus, ButtonIconType.Update);
             SidebarAnimator.Attach(btnDashboard, btnCustomers, btnDevices,
                 btnRepairJobs, btnPayments, btnHistory, btnExit);
             Load += RepairJobForm_Load;
@@ -164,6 +165,7 @@ namespace FixFlow
                 var details = _repairs.GetDetails(id);
                 txtDiagnosis.Text = details?.Diagnosis ?? "";
                 txtRepairNotes.Text = details?.RepairNotes ?? "";
+                LoadStatusChoices(job.Status);
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
             finally { _loading = false; }
@@ -176,12 +178,64 @@ namespace FixFlow
             txtReportedProblem.Clear();
             txtDiagnosis.Clear();
             txtRepairNotes.Clear();
+            cboRepairStatus.Items.Clear();
+            cboRepairStatus.SelectedIndex = -1;
             dtpDateReceived.Value = DateTime.Today;
             if (cboDeviceType.Items.Count > 0) cboDeviceType.SelectedIndex = 0;
             if (cboDevice.Items.Count > 0) cboDevice.SelectedIndex = 0;
             if (cboAssignedTechnician.Items.Count > 0) cboAssignedTechnician.SelectedIndex = 0;
             dgvRepairJobs.ClearSelection();
             _loading = false;
+        }
+
+        // Shows the current status plus the statuses this job is allowed to move to.
+        private void LoadStatusChoices(string currentStatus)
+        {
+            cboRepairStatus.Items.Clear();
+            foreach (string status in RepairStatusService.GetSelectableStatuses(currentStatus))
+                cboRepairStatus.Items.Add(status);
+            cboRepairStatus.SelectedItem = currentStatus;
+        }
+
+        private void btnUpdateStatus_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (SelectedRepairId <= 0)
+                    throw new InvalidOperationException("Select a repair job first.");
+                if (cboRepairStatus.SelectedItem is not string newStatus)
+                    throw new InvalidOperationException("Select a repair status.");
+
+                var job = _repairs.GetById(SelectedRepairId)
+                    ?? throw new InvalidOperationException("That repair job no longer exists.");
+
+                if (job.Status == newStatus)
+                {
+                    string hint = job.Status == "Completed"
+                        ? "\nOpen the Payments page to release it once it is fully paid."
+                        : "";
+                    throw new InvalidOperationException($"This job is already '{newStatus}'.{hint}");
+                }
+
+                _repairs.UpdateStatus(job.RepairID, newStatus);
+                MessageBox.Show($"Repair job #{job.RepairID} is now '{newStatus}'.", "Status Updated");
+
+                LoadJobs();
+                SelectJobRow(job.RepairID);
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message, "Unable to Update Status"); }
+        }
+
+        // Re-selects a job in the grid (used after the grid is reloaded).
+        private void SelectJobRow(int repairId)
+        {
+            foreach (DataGridViewRow row in dgvRepairJobs.Rows)
+            {
+                if (Convert.ToInt32(row.Cells["RepairID"].Value) != repairId) continue;
+                dgvRepairJobs.CurrentCell = row.Cells["RepairID"];
+                row.Selected = true;
+                return;
+            }
         }
 
         private void btnClear_Click(object sender, EventArgs e) => ClearFields();

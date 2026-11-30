@@ -128,7 +128,8 @@ namespace FixFlow
                 txtTCustomers.Text = customers.Count.ToString();
                 txtTDevices.Text = devices.Count.ToString();
                 txtRepairs.Text = counts.Values.Sum().ToString();
-                txtRelease.Text = counts.TryGetValue("Released", out int released) ? released.ToString() : "0";
+                // "Ready for Release" = jobs that are Completed and waiting to be released
+                txtRelease.Text = counts.TryGetValue("Completed", out int ready) ? ready.ToString() : "0";
                 decimal outstanding = history.AsEnumerable()
                     .Sum(row => row.Field<decimal>("Balance"));
                 txtBalance.Text = outstanding.ToString("C2");

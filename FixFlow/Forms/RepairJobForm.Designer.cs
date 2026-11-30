@@ -62,6 +62,9 @@ namespace FixFlow
             cboDevice = new ComboBox();
             dtpDateReceived = new DateTimePicker();
             pnlRepairJobDetails = new Panel();
+            lblJobStatus = new Label();
+            cboRepairStatus = new ComboBox();
+            btnUpdateStatus = new Button();
             btnExit = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvRepairJobs).BeginInit();
             pnlSidebar.SuspendLayout();
@@ -97,11 +100,11 @@ namespace FixFlow
             lblDevice.BackColor = Color.Transparent;
             lblDevice.Font = new Font("Copperplate Gothic Bold", 12F);
             lblDevice.ForeColor = Color.DarkBlue;
-            lblDevice.Location = new Point(8, 49);
+            lblDevice.Location = new Point(30, 49);
             lblDevice.Name = "lblDevice";
             lblDevice.Size = new Size(86, 23);
             lblDevice.TabIndex = 3;
-            lblDevice.Text = "Device";
+            lblDevice.Text = "Device Type";
             lblDevice.Click += lblDevice_Click;
             // 
             // lblReportedProblem
@@ -136,7 +139,7 @@ namespace FixFlow
             lblRepairStatus.Name = "lblRepairStatus";
             lblRepairStatus.Size = new Size(167, 23);
             lblRepairStatus.TabIndex = 7;
-            lblRepairStatus.Text = "Repair Status";
+            lblRepairStatus.Text = "Device";
             lblRepairStatus.Click += lblRepairStatus_Click;
             // 
             // dgvRepairJobs
@@ -145,13 +148,13 @@ namespace FixFlow
             dgvRepairJobs.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvRepairJobs.ColumnHeadersHeight = 29;
             dgvRepairJobs.Columns.AddRange(new DataGridViewColumn[] { dgvRepairJobID, dgvCustomer, dgvDevice, dgvAssignedTechnician, dgvDateReceived, dgvRepairStatus });
-            dgvRepairJobs.Location = new Point(283, 373);
+            dgvRepairJobs.Location = new Point(283, 412);
             dgvRepairJobs.Name = "dgvRepairJobs";
             dgvRepairJobs.ReadOnly = true;
             dgvRepairJobs.RowHeadersVisible = false;
             dgvRepairJobs.RowHeadersWidth = 51;
             dgvRepairJobs.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRepairJobs.Size = new Size(714, 191);
+            dgvRepairJobs.Size = new Size(714, 152);
             dgvRepairJobs.TabIndex = 9;
             dgvRepairJobs.CellContentClick += dgvRepairJobs_CellContentClick;
             // 
@@ -353,7 +356,7 @@ namespace FixFlow
             btnUpdate.FlatStyle = FlatStyle.Flat;
             btnUpdate.Font = new Font("Copperplate Gothic Bold", 12F);
             btnUpdate.ForeColor = Color.DarkBlue;
-            btnUpdate.Location = new Point(429, 320);
+            btnUpdate.Location = new Point(429, 359);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(140, 35);
             btnUpdate.TabIndex = 20;
@@ -367,7 +370,7 @@ namespace FixFlow
             btnClear.FlatStyle = FlatStyle.Flat;
             btnClear.Font = new Font("Copperplate Gothic Bold", 12F);
             btnClear.ForeColor = Color.DarkBlue;
-            btnClear.Location = new Point(869, 320);
+            btnClear.Location = new Point(869, 359);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(128, 35);
             btnClear.TabIndex = 22;
@@ -381,7 +384,7 @@ namespace FixFlow
             btnSaveDetails.FlatStyle = FlatStyle.Flat;
             btnSaveDetails.Font = new Font("Copperplate Gothic Bold", 12F);
             btnSaveDetails.ForeColor = Color.DarkBlue;
-            btnSaveDetails.Location = new Point(575, 320);
+            btnSaveDetails.Location = new Point(575, 359);
             btnSaveDetails.Name = "btnSaveDetails";
             btnSaveDetails.Size = new Size(120, 35);
             btnSaveDetails.TabIndex = 27;
@@ -395,7 +398,7 @@ namespace FixFlow
             btnCreate.FlatStyle = FlatStyle.Flat;
             btnCreate.Font = new Font("Copperplate Gothic Bold", 12F);
             btnCreate.ForeColor = Color.DarkBlue;
-            btnCreate.Location = new Point(283, 320);
+            btnCreate.Location = new Point(283, 359);
             btnCreate.Name = "btnCreate";
             btnCreate.Size = new Size(140, 35);
             btnCreate.TabIndex = 28;
@@ -435,7 +438,7 @@ namespace FixFlow
             lblRepairNotes.BackColor = Color.Transparent;
             lblRepairNotes.Font = new Font("Copperplate Gothic Bold", 12F);
             lblRepairNotes.ForeColor = Color.DarkBlue;
-            lblRepairNotes.Location = new Point(325, 283);
+            lblRepairNotes.Location = new Point(325, 322);
             lblRepairNotes.Name = "lblRepairNotes";
             lblRepairNotes.Size = new Size(158, 23);
             lblRepairNotes.TabIndex = 29;
@@ -444,7 +447,7 @@ namespace FixFlow
             // 
             // txtRepairNotes
             // 
-            txtRepairNotes.Location = new Point(488, 280);
+            txtRepairNotes.Location = new Point(488, 319);
             txtRepairNotes.Multiline = true;
             txtRepairNotes.Name = "txtRepairNotes";
             txtRepairNotes.Size = new Size(450, 25);
@@ -457,7 +460,7 @@ namespace FixFlow
             lblDiagnosis.BackColor = Color.Transparent;
             lblDiagnosis.Font = new Font("Copperplate Gothic Bold", 12F);
             lblDiagnosis.ForeColor = Color.DarkBlue;
-            lblDiagnosis.Location = new Point(325, 252);
+            lblDiagnosis.Location = new Point(325, 291);
             lblDiagnosis.Name = "lblDiagnosis";
             lblDiagnosis.Size = new Size(120, 23);
             lblDiagnosis.TabIndex = 31;
@@ -466,7 +469,7 @@ namespace FixFlow
             // 
             // txtDiagnosis
             // 
-            txtDiagnosis.Location = new Point(488, 249);
+            txtDiagnosis.Location = new Point(488, 288);
             txtDiagnosis.Multiline = true;
             txtDiagnosis.Name = "txtDiagnosis";
             txtDiagnosis.Size = new Size(450, 25);
@@ -476,9 +479,9 @@ namespace FixFlow
             // cboDeviceType
             // 
             cboDeviceType.FormattingEnabled = true;
-            cboDeviceType.Location = new Point(125, 42);
+            cboDeviceType.Location = new Point(232, 42);
             cboDeviceType.Name = "cboDeviceType";
-            cboDeviceType.Size = new Size(200, 31);
+            cboDeviceType.Size = new Size(110, 31);
             cboDeviceType.TabIndex = 35;
             cboDeviceType.SelectedIndexChanged += cboDeviceType_SelectedIndexChanged;
             // 
@@ -508,10 +511,48 @@ namespace FixFlow
             dtpDateReceived.TabIndex = 38;
             dtpDateReceived.ValueChanged += dtpDateReceived_ValueChanged;
             // 
+            // lblJobStatus
+            // 
+            lblJobStatus.AutoSize = true;
+            lblJobStatus.BackColor = Color.Transparent;
+            lblJobStatus.Font = new Font("Copperplate Gothic Bold", 12F);
+            lblJobStatus.ForeColor = Color.DarkBlue;
+            lblJobStatus.Location = new Point(30, 160);
+            lblJobStatus.Name = "lblJobStatus";
+            lblJobStatus.Size = new Size(134, 18);
+            lblJobStatus.TabIndex = 41;
+            lblJobStatus.Text = "Repair Status";
+            // 
+            // cboRepairStatus
+            // 
+            cboRepairStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboRepairStatus.FormattingEnabled = true;
+            cboRepairStatus.Location = new Point(232, 155);
+            cboRepairStatus.Name = "cboRepairStatus";
+            cboRepairStatus.Size = new Size(280, 31);
+            cboRepairStatus.TabIndex = 42;
+            // 
+            // btnUpdateStatus
+            // 
+            btnUpdateStatus.BackColor = Color.WhiteSmoke;
+            btnUpdateStatus.FlatStyle = FlatStyle.Flat;
+            btnUpdateStatus.Font = new Font("Copperplate Gothic Bold", 12F);
+            btnUpdateStatus.ForeColor = Color.DarkBlue;
+            btnUpdateStatus.Location = new Point(525, 153);
+            btnUpdateStatus.Name = "btnUpdateStatus";
+            btnUpdateStatus.Size = new Size(190, 35);
+            btnUpdateStatus.TabIndex = 43;
+            btnUpdateStatus.Text = "Update Status";
+            btnUpdateStatus.UseVisualStyleBackColor = false;
+            btnUpdateStatus.Click += btnUpdateStatus_Click;
+            // 
             // pnlRepairJobDetails
             // 
             pnlRepairJobDetails.BackColor = Color.Transparent;
             pnlRepairJobDetails.BorderStyle = BorderStyle.FixedSingle;
+            pnlRepairJobDetails.Controls.Add(btnUpdateStatus);
+            pnlRepairJobDetails.Controls.Add(cboRepairStatus);
+            pnlRepairJobDetails.Controls.Add(lblJobStatus);
             pnlRepairJobDetails.Controls.Add(dtpDateReceived);
             pnlRepairJobDetails.Controls.Add(lblDateReceived);
             pnlRepairJobDetails.Controls.Add(cboDevice);
@@ -526,7 +567,7 @@ namespace FixFlow
             pnlRepairJobDetails.Controls.Add(lblAssignedTechnician);
             pnlRepairJobDetails.Location = new Point(259, 84);
             pnlRepairJobDetails.Name = "pnlRepairJobDetails";
-            pnlRepairJobDetails.Size = new Size(766, 153);
+            pnlRepairJobDetails.Size = new Size(766, 192);
             pnlRepairJobDetails.TabIndex = 39;
             pnlRepairJobDetails.Paint += pnlRepairJobDetails_Paint;
             // 
@@ -609,6 +650,9 @@ namespace FixFlow
         private ComboBox cboDevice;
         private DateTimePicker dtpDateReceived;
         private Panel pnlRepairJobDetails;
+        private Label lblJobStatus;
+        private ComboBox cboRepairStatus;
+        private Button btnUpdateStatus;
         private Button btnExit;
     }
 }

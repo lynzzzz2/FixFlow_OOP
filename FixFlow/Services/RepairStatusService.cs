@@ -44,6 +44,25 @@ namespace FixFlow
         }
 
         /// <summary>
+        /// Statuses a user may pick for a job: its current status plus the allowed next ones.
+        /// "Released" is excluded because release needs a zero balance and is done on the Payments page.
+        /// </summary>
+        public static IReadOnlyList<string> GetSelectableStatuses(string? currentStatus)
+        {
+            var list = new List<string>();
+            if (string.IsNullOrWhiteSpace(currentStatus)) return list;
+
+            currentStatus = currentStatus.Trim();
+            list.Add(currentStatus);
+
+            if (Allowed.TryGetValue(currentStatus, out string[]? next))
+                foreach (string status in next)
+                    if (status != "Released") list.Add(status);
+
+            return list;
+        }
+
+        /// <summary>
         /// Enforces the release rule: a job must be Completed and have exactly
         /// zero remaining balance. Negative balances are treated as invalid data.
         /// </summary>

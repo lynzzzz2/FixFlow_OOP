@@ -137,7 +137,7 @@ namespace FixFlow
             dgvDevices.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvDevices.Size = new Size(722, 170);
             dgvDevices.TabIndex = 9;
-            dgvDevices.CellContentClick += dgvDevices_CellContentClick;
+            dgvDevices.CellClick += dgvDevices_CellContentClick;
             // 
             // dgvID
             // 
