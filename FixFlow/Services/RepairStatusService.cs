@@ -3,14 +3,23 @@ using System.Collections.Generic;
 
 namespace FixFlow
 {
+    /// <summary>Defines and validates the allowed repair-job status workflow.</summary>
     public static class RepairStatusService
     {
-        public static readonly string[] AllStatuses =
+        private static readonly string[] StatusValues =
         {
-            "Received", "Diagnosing", "In Progress", "Waiting for Parts", "Completed", "Released"
+            "Received",
+            "Diagnosing",
+            "In Progress",
+            "Waiting for Parts",
+            "Completed",
+            "Released"
         };
 
-        private static readonly Dictionary<string, string[]> Allowed = new()
+        // A read-only view prevents callers from changing the application's status list.
+        public static IReadOnlyList<string> AllStatuses { get; } = Array.AsReadOnly(StatusValues);
+
+        private static readonly Dictionary<string, string[]> Allowed = new(StringComparer.Ordinal)
         {
             ["Received"] = new[] { "Diagnosing", "In Progress" },
             ["Diagnosing"] = new[] { "In Progress", "Waiting for Parts", "Completed" },
@@ -20,16 +29,34 @@ namespace FixFlow
             ["Released"] = Array.Empty<string>()
         };
 
-        public static bool CanChangeStatus(string currentStatus, string newStatus)
+        /// <summary>Returns true only when the exact transition is part of the workflow.</summary>
+        public static bool CanChangeStatus(string? currentStatus, string? newStatus)
         {
-            return Allowed.TryGetValue(currentStatus, out var next) &&
-                   Array.Exists(next, s => s == newStatus);
+            if (string.IsNullOrWhiteSpace(currentStatus) || string.IsNullOrWhiteSpace(newStatus))
+                return false;
+
+            currentStatus = currentStatus.Trim();
+            newStatus = newStatus.Trim();
+
+            return Allowed.TryGetValue(currentStatus, out string[]? nextStatuses) &&
+                   Array.Exists(nextStatuses, status =>
+                       string.Equals(status, newStatus, StringComparison.Ordinal));
         }
 
-        public static void EnsureCanRelease(string status, decimal remainingBalance)
+        /// <summary>
+        /// Enforces the release rule: a job must be Completed and have exactly
+        /// zero remaining balance. Negative balances are treated as invalid data.
+        /// </summary>
+        public static void EnsureCanRelease(string? status, decimal remainingBalance)
         {
-            if (status != "Completed") throw new InvalidOperationException("Only completed jobs can be released.");
-            if (remainingBalance != 0m) throw new InvalidOperationException("Cannot release: there is a remaining balance.");
+            if (!string.Equals(status?.Trim(), "Completed", StringComparison.Ordinal))
+                throw new InvalidOperationException("Only completed jobs can be released.");
+
+            if (remainingBalance < 0m)
+                throw new InvalidOperationException("Cannot release: the bill has an invalid negative balance.");
+
+            if (remainingBalance > 0m)
+                throw new InvalidOperationException("Cannot release: there is a remaining balance.");
         }
     }
 }
