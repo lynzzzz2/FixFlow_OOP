@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-
+    
 namespace FixFlow
 {
     // All SQL for the Payments table. AmountPaid is stored as INTEGER cents.

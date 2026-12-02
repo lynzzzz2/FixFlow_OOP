@@ -1138,7 +1138,7 @@ namespace FixFlow
             cboRepairStatus.DropDownWidth = 380;
             cboRepairStatus.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cboRepairStatus.FormattingEnabled = true;
-            cboRepairStatus.Location = new Point(0, 5);
+            cboRepairStatus.Location = new Point(0, 6);
             cboRepairStatus.Margin = new Padding(0, 0, 8, 0);
             cboRepairStatus.Name = "cboRepairStatus";
             cboRepairStatus.Size = new Size(1, 31);
