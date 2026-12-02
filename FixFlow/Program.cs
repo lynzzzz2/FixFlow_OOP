@@ -16,8 +16,10 @@ namespace FixFlow
                 // Initialize the SQLite database
                 DatabaseHelper.InitializeDatabase();
 
-                // Open the main Dashboard
-                Application.Run(new DashboardForm());
+                // Open the main Dashboard. AppNavigator owns the application lifetime so
+                // that only one module form exists at a time and modules can be swapped
+                // without ending the application.
+                Application.Run(new AppNavigator(new DashboardForm()));
             }
             catch (Exception ex)
             {

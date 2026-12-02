@@ -18,8 +18,20 @@ namespace FixFlow
                 btnRepairJobs, btnPayments, btnHistory, btnExit);
             // UI-only restyle (colours, layout, fonts). No logic is changed.
             ModernTheme.Finish(this);
+            ConfigureScrollableContent();
 
             Load += PaymentForm_Load;
+        }
+
+        private void ConfigureScrollableContent()
+        {
+            pnlContent.AutoScroll = true;
+            pnlContent.AutoScrollMinSize = System.Drawing.Size.Empty;
+
+            tlpRoot.Dock = DockStyle.Top;
+            tlpRoot.AutoSize = true;
+            tlpRoot.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            tlpRoot.RowStyles[3].SizeType = SizeType.AutoSize;
         }
 
         private void PaymentForm_Load(object? sender, EventArgs e)
@@ -173,13 +185,13 @@ namespace FixFlow
         private void btnRepairJobs_Click(object sender, EventArgs e) => NavigateTo(new RepairJobForm());
         private void btnPayments_Click(object sender, EventArgs e) => PaymentForm_Load(this, EventArgs.Empty);
         private void btnHistory_Click(object sender, EventArgs e) => NavigateTo(new RepairHistoryForm());
-        private void btnExit_Click(object sender, EventArgs e) => Application.Exit();
+        private void btnExit_Click(object sender, EventArgs e) => AppNavigator.Exit();
 
         private void NavigateTo(Form form)
         {
-            form.FormClosed += (_, _) => { Show(); PaymentForm_Load(this, EventArgs.Empty); };
-            form.Show();
-            Hide();
+            // Single-active-module navigation: the next module replaces this one,
+            // and this one is closed and disposed (never hidden).
+            AppNavigator.NavigateTo(this, form);
         }
 
         private sealed class RepairChoice

@@ -97,13 +97,13 @@ namespace FixFlow
         private void btnRepairJobs_Click(object sender, EventArgs e) => NavigateTo(new RepairJobForm());
         private void btnPayments_Click(object sender, EventArgs e) => NavigateTo(new PaymentForm());
         private void btnHistory_Click(object sender, EventArgs e) => LoadHistory();
-        private void btnExit_Click(object sender, EventArgs e) => Application.Exit();
+        private void btnExit_Click(object sender, EventArgs e) => AppNavigator.Exit();
 
         private void NavigateTo(Form form)
         {
-            form.FormClosed += (_, _) => { Show(); LoadHistory(); };
-            form.Show();
-            Hide();
+            // Single-active-module navigation: the next module replaces this one,
+            // and this one is closed and disposed (never hidden).
+            AppNavigator.NavigateTo(this, form);
         }
 
         private void pnlSidebar_Paint(object sender, PaintEventArgs e) { }

@@ -276,7 +276,7 @@ namespace FixFlow
             pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
             pnlSidebar.Padding = new Padding(12, 0, 12, 20);
-            pnlSidebar.Size = new Size(236, 591);
+            pnlSidebar.Size = new Size(236, 1055);
             pnlSidebar.TabIndex = 2;
             pnlSidebar.Paint += pnlSidebar_Paint;
             // 
@@ -454,7 +454,7 @@ namespace FixFlow
             btnExit.FlatStyle = FlatStyle.Flat;
             btnExit.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnExit.ForeColor = Color.FromArgb(252, 165, 165);
-            btnExit.Location = new Point(12, 527);
+            btnExit.Location = new Point(12, 991);
             btnExit.Name = "btnExit";
             btnExit.Padding = new Padding(14, 0, 0, 0);
             btnExit.Size = new Size(212, 44);
@@ -520,7 +520,7 @@ namespace FixFlow
             pnlContent.Dock = DockStyle.Fill;
             pnlContent.Location = new Point(236, 84);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(798, 507);
+            pnlContent.Size = new Size(798, 971);
             pnlContent.TabIndex = 0;
             // 
             // tlpRoot
@@ -541,7 +541,7 @@ namespace FixFlow
             tlpRoot.RowStyles.Add(new RowStyle());
             tlpRoot.RowStyles.Add(new RowStyle());
             tlpRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpRoot.Size = new Size(777, 600);
+            tlpRoot.Size = new Size(798, 971);
             tlpRoot.TabIndex = 0;
             // 
             // cardChooseJob
@@ -561,7 +561,7 @@ namespace FixFlow
             cardChooseJob.RowCount = 2;
             cardChooseJob.RowStyles.Add(new RowStyle());
             cardChooseJob.RowStyles.Add(new RowStyle());
-            cardChooseJob.Size = new Size(729, 235);
+            cardChooseJob.Size = new Size(750, 235);
             cardChooseJob.TabIndex = 0;
             // 
             // lblChooseJobTitle
@@ -598,7 +598,7 @@ namespace FixFlow
             tlpFieldsJob.RowCount = 2;
             tlpFieldsJob.RowStyles.Add(new RowStyle());
             tlpFieldsJob.RowStyles.Add(new RowStyle());
-            tlpFieldsJob.Size = new Size(689, 159);
+            tlpFieldsJob.Size = new Size(710, 159);
             tlpFieldsJob.TabIndex = 1;
             // 
             // tlpCellRepairJob
@@ -620,7 +620,7 @@ namespace FixFlow
             tlpCellRepairJob.RowStyles.Add(new RowStyle());
             tlpCellRepairJob.RowStyles.Add(new RowStyle());
             tlpCellRepairJob.RowStyles.Add(new RowStyle());
-            tlpCellRepairJob.Size = new Size(673, 79);
+            tlpCellRepairJob.Size = new Size(694, 79);
             tlpCellRepairJob.TabIndex = 0;
             // 
             // lblRepairJob
@@ -647,7 +647,7 @@ namespace FixFlow
             cboRepairJob.Location = new Point(0, 25);
             cboRepairJob.Margin = new Padding(0);
             cboRepairJob.Name = "cboRepairJob";
-            cboRepairJob.Size = new Size(673, 31);
+            cboRepairJob.Size = new Size(694, 31);
             cboRepairJob.TabIndex = 1;
             cboRepairJob.SelectedIndexChanged += cboRepairJob_SelectedIndexChanged;
             // 
@@ -681,7 +681,7 @@ namespace FixFlow
             tlpCellCustomer.RowCount = 2;
             tlpCellCustomer.RowStyles.Add(new RowStyle());
             tlpCellCustomer.RowStyles.Add(new RowStyle());
-            tlpCellCustomer.Size = new Size(213, 56);
+            tlpCellCustomer.Size = new Size(220, 56);
             tlpCellCustomer.TabIndex = 1;
             // 
             // lblCustomer
@@ -710,7 +710,7 @@ namespace FixFlow
             txtCustomer.Margin = new Padding(0);
             txtCustomer.Name = "txtCustomer";
             txtCustomer.ReadOnly = true;
-            txtCustomer.Size = new Size(213, 31);
+            txtCustomer.Size = new Size(220, 31);
             txtCustomer.TabIndex = 1;
             txtCustomer.TabStop = false;
             txtCustomer.TextChanged += txtCustomer_TextChanged;
@@ -725,13 +725,13 @@ namespace FixFlow
             tlpCellDevice.Controls.Add(lblDevice, 0, 0);
             tlpCellDevice.Controls.Add(txtDevice, 0, 1);
             tlpCellDevice.Dock = DockStyle.Fill;
-            tlpCellDevice.Location = new Point(229, 91);
+            tlpCellDevice.Location = new Point(236, 91);
             tlpCellDevice.Margin = new Padding(0, 0, 16, 12);
             tlpCellDevice.Name = "tlpCellDevice";
             tlpCellDevice.RowCount = 2;
             tlpCellDevice.RowStyles.Add(new RowStyle());
             tlpCellDevice.RowStyles.Add(new RowStyle());
-            tlpCellDevice.Size = new Size(213, 56);
+            tlpCellDevice.Size = new Size(220, 56);
             tlpCellDevice.TabIndex = 2;
             // 
             // lblDevice
@@ -760,7 +760,7 @@ namespace FixFlow
             txtDevice.Margin = new Padding(0);
             txtDevice.Name = "txtDevice";
             txtDevice.ReadOnly = true;
-            txtDevice.Size = new Size(213, 31);
+            txtDevice.Size = new Size(220, 31);
             txtDevice.TabIndex = 1;
             txtDevice.TabStop = false;
             txtDevice.TextChanged += txtDevice_TextChanged;
@@ -775,13 +775,13 @@ namespace FixFlow
             tlpCellCurrentStatus.Controls.Add(lblCurrentStatus, 0, 0);
             tlpCellCurrentStatus.Controls.Add(txtCurrentStatus, 0, 1);
             tlpCellCurrentStatus.Dock = DockStyle.Fill;
-            tlpCellCurrentStatus.Location = new Point(458, 91);
+            tlpCellCurrentStatus.Location = new Point(472, 91);
             tlpCellCurrentStatus.Margin = new Padding(0, 0, 16, 12);
             tlpCellCurrentStatus.Name = "tlpCellCurrentStatus";
             tlpCellCurrentStatus.RowCount = 2;
             tlpCellCurrentStatus.RowStyles.Add(new RowStyle());
             tlpCellCurrentStatus.RowStyles.Add(new RowStyle());
-            tlpCellCurrentStatus.Size = new Size(215, 56);
+            tlpCellCurrentStatus.Size = new Size(222, 56);
             tlpCellCurrentStatus.TabIndex = 3;
             // 
             // lblCurrentStatus
@@ -810,7 +810,7 @@ namespace FixFlow
             txtCurrentStatus.Margin = new Padding(0);
             txtCurrentStatus.Name = "txtCurrentStatus";
             txtCurrentStatus.ReadOnly = true;
-            txtCurrentStatus.Size = new Size(215, 31);
+            txtCurrentStatus.Size = new Size(222, 31);
             txtCurrentStatus.TabIndex = 1;
             txtCurrentStatus.TabStop = false;
             txtCurrentStatus.TextChanged += txtCurrentStatus_TextChanged;
@@ -831,7 +831,7 @@ namespace FixFlow
             tlpTwoCardsMoney.Name = "tlpTwoCardsMoney";
             tlpTwoCardsMoney.RowCount = 1;
             tlpTwoCardsMoney.RowStyles.Add(new RowStyle());
-            tlpTwoCardsMoney.Size = new Size(729, 319);
+            tlpTwoCardsMoney.Size = new Size(750, 298);
             tlpTwoCardsMoney.TabIndex = 1;
             // 
             // cardCosts
@@ -853,7 +853,7 @@ namespace FixFlow
             cardCosts.RowStyles.Add(new RowStyle());
             cardCosts.RowStyles.Add(new RowStyle());
             cardCosts.RowStyles.Add(new RowStyle());
-            cardCosts.Size = new Size(356, 303);
+            cardCosts.Size = new Size(367, 282);
             cardCosts.TabIndex = 0;
             // 
             // lblCostsTitle
@@ -894,13 +894,13 @@ namespace FixFlow
             tlpStackCosts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tlpStackCosts.Controls.Add(tlpFieldsCost, 0, 0);
             tlpStackCosts.Controls.Add(flpButtonsCost, 0, 1);
-            tlpStackCosts.Location = new Point(20, 116);
+            tlpStackCosts.Location = new Point(20, 105);
             tlpStackCosts.Margin = new Padding(0);
             tlpStackCosts.Name = "tlpStackCosts";
             tlpStackCosts.RowCount = 2;
             tlpStackCosts.RowStyles.Add(new RowStyle());
             tlpStackCosts.RowStyles.Add(new RowStyle());
-            tlpStackCosts.Size = new Size(316, 138);
+            tlpStackCosts.Size = new Size(327, 138);
             tlpStackCosts.TabIndex = 2;
             // 
             // tlpFieldsCost
@@ -919,7 +919,7 @@ namespace FixFlow
             tlpFieldsCost.Name = "tlpFieldsCost";
             tlpFieldsCost.RowCount = 1;
             tlpFieldsCost.RowStyles.Add(new RowStyle());
-            tlpFieldsCost.Size = new Size(316, 91);
+            tlpFieldsCost.Size = new Size(327, 91);
             tlpFieldsCost.TabIndex = 0;
             // 
             // tlpCellLaborCost
@@ -940,7 +940,7 @@ namespace FixFlow
             tlpCellLaborCost.RowStyles.Add(new RowStyle());
             tlpCellLaborCost.RowStyles.Add(new RowStyle());
             tlpCellLaborCost.RowStyles.Add(new RowStyle());
-            tlpCellLaborCost.Size = new Size(142, 79);
+            tlpCellLaborCost.Size = new Size(147, 79);
             tlpCellLaborCost.TabIndex = 0;
             // 
             // lblLaborCost
@@ -969,7 +969,7 @@ namespace FixFlow
             txtLaborCost.Margin = new Padding(0);
             txtLaborCost.Name = "txtLaborCost";
             txtLaborCost.PlaceholderText = "0.00";
-            txtLaborCost.Size = new Size(142, 31);
+            txtLaborCost.Size = new Size(147, 31);
             txtLaborCost.TabIndex = 1;
             txtLaborCost.TextChanged += txtLaborCost_TextChanged;
             // 
@@ -998,14 +998,14 @@ namespace FixFlow
             tlpCellPartsCost.Controls.Add(txtPartsCost, 0, 1);
             tlpCellPartsCost.Controls.Add(lblHintPartsCost, 0, 2);
             tlpCellPartsCost.Dock = DockStyle.Fill;
-            tlpCellPartsCost.Location = new Point(158, 0);
+            tlpCellPartsCost.Location = new Point(163, 0);
             tlpCellPartsCost.Margin = new Padding(0, 0, 16, 12);
             tlpCellPartsCost.Name = "tlpCellPartsCost";
             tlpCellPartsCost.RowCount = 3;
             tlpCellPartsCost.RowStyles.Add(new RowStyle());
             tlpCellPartsCost.RowStyles.Add(new RowStyle());
             tlpCellPartsCost.RowStyles.Add(new RowStyle());
-            tlpCellPartsCost.Size = new Size(142, 79);
+            tlpCellPartsCost.Size = new Size(148, 79);
             tlpCellPartsCost.TabIndex = 1;
             // 
             // lblPartsCost
@@ -1034,7 +1034,7 @@ namespace FixFlow
             txtPartsCost.Margin = new Padding(0);
             txtPartsCost.Name = "txtPartsCost";
             txtPartsCost.PlaceholderText = "0.00";
-            txtPartsCost.Size = new Size(142, 31);
+            txtPartsCost.Size = new Size(148, 31);
             txtPartsCost.TabIndex = 1;
             txtPartsCost.TextChanged += txtPartsCost_TextChanged;
             // 
@@ -1062,7 +1062,7 @@ namespace FixFlow
             flpButtonsCost.Location = new Point(0, 95);
             flpButtonsCost.Margin = new Padding(0, 4, 0, 0);
             flpButtonsCost.Name = "flpButtonsCost";
-            flpButtonsCost.Size = new Size(316, 43);
+            flpButtonsCost.Size = new Size(327, 43);
             flpButtonsCost.TabIndex = 1;
             // 
             // cardRecordPayment
@@ -1076,7 +1076,7 @@ namespace FixFlow
             cardRecordPayment.Controls.Add(lblRecordPaymentSubtitle, 0, 1);
             cardRecordPayment.Controls.Add(tlpStackRecordPayment, 0, 2);
             cardRecordPayment.Dock = DockStyle.Fill;
-            cardRecordPayment.Location = new Point(372, 0);
+            cardRecordPayment.Location = new Point(383, 0);
             cardRecordPayment.Margin = new Padding(8, 0, 0, 16);
             cardRecordPayment.Name = "cardRecordPayment";
             cardRecordPayment.Padding = new Padding(20, 16, 20, 16);
@@ -1084,7 +1084,7 @@ namespace FixFlow
             cardRecordPayment.RowStyles.Add(new RowStyle());
             cardRecordPayment.RowStyles.Add(new RowStyle());
             cardRecordPayment.RowStyles.Add(new RowStyle());
-            cardRecordPayment.Size = new Size(357, 303);
+            cardRecordPayment.Size = new Size(367, 282);
             cardRecordPayment.TabIndex = 1;
             // 
             // lblRecordPaymentTitle
@@ -1111,7 +1111,7 @@ namespace FixFlow
             lblRecordPaymentSubtitle.Location = new Point(20, 48);
             lblRecordPaymentSubtitle.Margin = new Padding(0, 0, 0, 14);
             lblRecordPaymentSubtitle.Name = "lblRecordPaymentSubtitle";
-            lblRecordPaymentSubtitle.Size = new Size(271, 42);
+            lblRecordPaymentSubtitle.Size = new Size(323, 21);
             lblRecordPaymentSubtitle.TabIndex = 1;
             lblRecordPaymentSubtitle.Text = "Type the amount received, then press Record.";
             // 
@@ -1125,13 +1125,13 @@ namespace FixFlow
             tlpStackRecordPayment.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tlpStackRecordPayment.Controls.Add(tlpFieldsPay, 0, 0);
             tlpStackRecordPayment.Controls.Add(flpButtonsPay, 0, 1);
-            tlpStackRecordPayment.Location = new Point(20, 104);
+            tlpStackRecordPayment.Location = new Point(20, 83);
             tlpStackRecordPayment.Margin = new Padding(0);
             tlpStackRecordPayment.Name = "tlpStackRecordPayment";
             tlpStackRecordPayment.RowCount = 2;
             tlpStackRecordPayment.RowStyles.Add(new RowStyle());
             tlpStackRecordPayment.RowStyles.Add(new RowStyle());
-            tlpStackRecordPayment.Size = new Size(317, 183);
+            tlpStackRecordPayment.Size = new Size(327, 183);
             tlpStackRecordPayment.TabIndex = 2;
             // 
             // tlpFieldsPay
@@ -1152,7 +1152,7 @@ namespace FixFlow
             tlpFieldsPay.RowCount = 2;
             tlpFieldsPay.RowStyles.Add(new RowStyle());
             tlpFieldsPay.RowStyles.Add(new RowStyle());
-            tlpFieldsPay.Size = new Size(317, 136);
+            tlpFieldsPay.Size = new Size(327, 136);
             tlpFieldsPay.TabIndex = 0;
             // 
             // tlpCellAmountPaid
@@ -1171,7 +1171,7 @@ namespace FixFlow
             tlpCellAmountPaid.RowCount = 2;
             tlpCellAmountPaid.RowStyles.Add(new RowStyle());
             tlpCellAmountPaid.RowStyles.Add(new RowStyle());
-            tlpCellAmountPaid.Size = new Size(142, 56);
+            tlpCellAmountPaid.Size = new Size(147, 56);
             tlpCellAmountPaid.TabIndex = 0;
             // 
             // lblAmountPaid
@@ -1200,7 +1200,7 @@ namespace FixFlow
             txtAmountPaid.Margin = new Padding(0);
             txtAmountPaid.Name = "txtAmountPaid";
             txtAmountPaid.PlaceholderText = "0.00";
-            txtAmountPaid.Size = new Size(142, 31);
+            txtAmountPaid.Size = new Size(147, 31);
             txtAmountPaid.TabIndex = 1;
             txtAmountPaid.TextChanged += txtAmountPaid_TextChanged;
             // 
@@ -1214,13 +1214,13 @@ namespace FixFlow
             tlpCellPaymentMethod.Controls.Add(lblPaymentMethod, 0, 0);
             tlpCellPaymentMethod.Controls.Add(cboPaymentMethod, 0, 1);
             tlpCellPaymentMethod.Dock = DockStyle.Fill;
-            tlpCellPaymentMethod.Location = new Point(158, 0);
+            tlpCellPaymentMethod.Location = new Point(163, 0);
             tlpCellPaymentMethod.Margin = new Padding(0, 0, 16, 12);
             tlpCellPaymentMethod.Name = "tlpCellPaymentMethod";
             tlpCellPaymentMethod.RowCount = 2;
             tlpCellPaymentMethod.RowStyles.Add(new RowStyle());
             tlpCellPaymentMethod.RowStyles.Add(new RowStyle());
-            tlpCellPaymentMethod.Size = new Size(143, 56);
+            tlpCellPaymentMethod.Size = new Size(148, 56);
             tlpCellPaymentMethod.TabIndex = 1;
             // 
             // lblPaymentMethod
@@ -1247,7 +1247,7 @@ namespace FixFlow
             cboPaymentMethod.Location = new Point(0, 25);
             cboPaymentMethod.Margin = new Padding(0);
             cboPaymentMethod.Name = "cboPaymentMethod";
-            cboPaymentMethod.Size = new Size(143, 31);
+            cboPaymentMethod.Size = new Size(148, 31);
             cboPaymentMethod.TabIndex = 1;
             cboPaymentMethod.SelectedIndexChanged += cboPaymentMethod_SelectedIndexChanged;
             // 
@@ -1268,7 +1268,7 @@ namespace FixFlow
             tlpCellPaymentDate.RowCount = 2;
             tlpCellPaymentDate.RowStyles.Add(new RowStyle());
             tlpCellPaymentDate.RowStyles.Add(new RowStyle());
-            tlpCellPaymentDate.Size = new Size(301, 56);
+            tlpCellPaymentDate.Size = new Size(311, 56);
             tlpCellPaymentDate.TabIndex = 2;
             // 
             // lblPaymentDate
@@ -1295,7 +1295,7 @@ namespace FixFlow
             dtpPaymentDate.Location = new Point(0, 25);
             dtpPaymentDate.Margin = new Padding(0);
             dtpPaymentDate.Name = "dtpPaymentDate";
-            dtpPaymentDate.Size = new Size(301, 31);
+            dtpPaymentDate.Size = new Size(311, 31);
             dtpPaymentDate.TabIndex = 1;
             dtpPaymentDate.ValueChanged += dtpPaymentDate_ValueChanged;
             // 
@@ -1310,7 +1310,7 @@ namespace FixFlow
             flpButtonsPay.Location = new Point(0, 140);
             flpButtonsPay.Margin = new Padding(0, 4, 0, 0);
             flpButtonsPay.Name = "flpButtonsPay";
-            flpButtonsPay.Size = new Size(317, 43);
+            flpButtonsPay.Size = new Size(327, 43);
             flpButtonsPay.TabIndex = 1;
             // 
             // cardSummary
@@ -1324,7 +1324,7 @@ namespace FixFlow
             cardSummary.Controls.Add(lblSummarySubtitle, 0, 1);
             cardSummary.Controls.Add(tlpStackSummary, 0, 2);
             cardSummary.Dock = DockStyle.Fill;
-            cardSummary.Location = new Point(24, 590);
+            cardSummary.Location = new Point(24, 569);
             cardSummary.Margin = new Padding(0, 0, 0, 16);
             cardSummary.Name = "cardSummary";
             cardSummary.Padding = new Padding(20, 16, 20, 16);
@@ -1332,7 +1332,7 @@ namespace FixFlow
             cardSummary.RowStyles.Add(new RowStyle());
             cardSummary.RowStyles.Add(new RowStyle());
             cardSummary.RowStyles.Add(new RowStyle());
-            cardSummary.Size = new Size(729, 252);
+            cardSummary.Size = new Size(750, 252);
             cardSummary.TabIndex = 2;
             // 
             // lblSummaryTitle
@@ -1379,7 +1379,7 @@ namespace FixFlow
             tlpStackSummary.RowCount = 2;
             tlpStackSummary.RowStyles.Add(new RowStyle());
             tlpStackSummary.RowStyles.Add(new RowStyle());
-            tlpStackSummary.Size = new Size(689, 153);
+            tlpStackSummary.Size = new Size(710, 153);
             tlpStackSummary.TabIndex = 2;
             // 
             // tlpTiles
@@ -1402,7 +1402,7 @@ namespace FixFlow
             tlpTiles.Name = "tlpTiles";
             tlpTiles.RowCount = 1;
             tlpTiles.RowStyles.Add(new RowStyle());
-            tlpTiles.Size = new Size(689, 98);
+            tlpTiles.Size = new Size(710, 98);
             tlpTiles.TabIndex = 0;
             // 
             // cardTileTotalCost
@@ -1423,7 +1423,7 @@ namespace FixFlow
             cardTileTotalCost.RowCount = 2;
             cardTileTotalCost.RowStyles.Add(new RowStyle());
             cardTileTotalCost.RowStyles.Add(new RowStyle());
-            cardTileTotalCost.Size = new Size(160, 98);
+            cardTileTotalCost.Size = new Size(165, 98);
             cardTileTotalCost.TabIndex = 0;
             // 
             // lblTotalCost
@@ -1452,7 +1452,7 @@ namespace FixFlow
             txtTotalCost.Margin = new Padding(0);
             txtTotalCost.Name = "txtTotalCost";
             txtTotalCost.ReadOnly = true;
-            txtTotalCost.Size = new Size(132, 36);
+            txtTotalCost.Size = new Size(137, 36);
             txtTotalCost.TabIndex = 1;
             txtTotalCost.TabStop = false;
             txtTotalCost.TextChanged += txtTotalCost_TextChanged;
@@ -1468,14 +1468,14 @@ namespace FixFlow
             cardTilePaid.Controls.Add(txtTotalPaidSoFar, 0, 1);
             cardTilePaid.Dock = DockStyle.Fill;
             cardTilePaid.FillColor = Color.FromArgb(248, 250, 252);
-            cardTilePaid.Location = new Point(172, 0);
+            cardTilePaid.Location = new Point(177, 0);
             cardTilePaid.Margin = new Padding(0, 0, 12, 0);
             cardTilePaid.Name = "cardTilePaid";
             cardTilePaid.Padding = new Padding(14, 10, 14, 10);
             cardTilePaid.RowCount = 2;
             cardTilePaid.RowStyles.Add(new RowStyle());
             cardTilePaid.RowStyles.Add(new RowStyle());
-            cardTilePaid.Size = new Size(160, 98);
+            cardTilePaid.Size = new Size(165, 98);
             cardTilePaid.TabIndex = 1;
             // 
             // lblTotalPaidSoFar
@@ -1504,7 +1504,7 @@ namespace FixFlow
             txtTotalPaidSoFar.Margin = new Padding(0);
             txtTotalPaidSoFar.Name = "txtTotalPaidSoFar";
             txtTotalPaidSoFar.ReadOnly = true;
-            txtTotalPaidSoFar.Size = new Size(132, 36);
+            txtTotalPaidSoFar.Size = new Size(137, 36);
             txtTotalPaidSoFar.TabIndex = 1;
             txtTotalPaidSoFar.TabStop = false;
             txtTotalPaidSoFar.TextChanged += txtTotalPaidSoFar_TextChanged;
@@ -1520,14 +1520,14 @@ namespace FixFlow
             cardTileBalance.Controls.Add(txtRemainingBalance, 0, 1);
             cardTileBalance.Dock = DockStyle.Fill;
             cardTileBalance.FillColor = Color.FromArgb(248, 250, 252);
-            cardTileBalance.Location = new Point(344, 0);
+            cardTileBalance.Location = new Point(354, 0);
             cardTileBalance.Margin = new Padding(0, 0, 12, 0);
             cardTileBalance.Name = "cardTileBalance";
             cardTileBalance.Padding = new Padding(14, 10, 14, 10);
             cardTileBalance.RowCount = 2;
             cardTileBalance.RowStyles.Add(new RowStyle());
             cardTileBalance.RowStyles.Add(new RowStyle());
-            cardTileBalance.Size = new Size(160, 98);
+            cardTileBalance.Size = new Size(165, 98);
             cardTileBalance.TabIndex = 2;
             // 
             // lblRemainingBalance
@@ -1556,7 +1556,7 @@ namespace FixFlow
             txtRemainingBalance.Margin = new Padding(0);
             txtRemainingBalance.Name = "txtRemainingBalance";
             txtRemainingBalance.ReadOnly = true;
-            txtRemainingBalance.Size = new Size(132, 36);
+            txtRemainingBalance.Size = new Size(137, 36);
             txtRemainingBalance.TabIndex = 1;
             txtRemainingBalance.TabStop = false;
             txtRemainingBalance.TextChanged += txtRemainingBalance_TextChanged;
@@ -1572,14 +1572,14 @@ namespace FixFlow
             cardTileStatus.Controls.Add(txtPaymentStatus, 0, 1);
             cardTileStatus.Dock = DockStyle.Fill;
             cardTileStatus.FillColor = Color.FromArgb(248, 250, 252);
-            cardTileStatus.Location = new Point(516, 0);
+            cardTileStatus.Location = new Point(531, 0);
             cardTileStatus.Margin = new Padding(0, 0, 12, 0);
             cardTileStatus.Name = "cardTileStatus";
             cardTileStatus.Padding = new Padding(14, 10, 14, 10);
             cardTileStatus.RowCount = 2;
             cardTileStatus.RowStyles.Add(new RowStyle());
             cardTileStatus.RowStyles.Add(new RowStyle());
-            cardTileStatus.Size = new Size(161, 98);
+            cardTileStatus.Size = new Size(167, 98);
             cardTileStatus.TabIndex = 3;
             // 
             // lblPaymentStatus
@@ -1608,7 +1608,7 @@ namespace FixFlow
             txtPaymentStatus.Margin = new Padding(0);
             txtPaymentStatus.Name = "txtPaymentStatus";
             txtPaymentStatus.ReadOnly = true;
-            txtPaymentStatus.Size = new Size(133, 36);
+            txtPaymentStatus.Size = new Size(139, 36);
             txtPaymentStatus.TabIndex = 1;
             txtPaymentStatus.TabStop = false;
             txtPaymentStatus.TextChanged += txtPaymentStatus_TextChanged;
@@ -1624,7 +1624,7 @@ namespace FixFlow
             flpRelease.Location = new Point(0, 110);
             flpRelease.Margin = new Padding(0, 12, 0, 0);
             flpRelease.Name = "flpRelease";
-            flpRelease.Size = new Size(689, 43);
+            flpRelease.Size = new Size(710, 43);
             flpRelease.TabIndex = 1;
             flpRelease.WrapContents = false;
             // 
@@ -1651,7 +1651,7 @@ namespace FixFlow
             cardPaymentList.Controls.Add(lblPaymentListSubtitle, 0, 1);
             cardPaymentList.Controls.Add(dgvPayments, 0, 2);
             cardPaymentList.Dock = DockStyle.Fill;
-            cardPaymentList.Location = new Point(24, 858);
+            cardPaymentList.Location = new Point(24, 837);
             cardPaymentList.Margin = new Padding(0, 0, 0, 16);
             cardPaymentList.MinimumSize = new Size(0, 260);
             cardPaymentList.Name = "cardPaymentList";
@@ -1660,7 +1660,7 @@ namespace FixFlow
             cardPaymentList.RowStyles.Add(new RowStyle());
             cardPaymentList.RowStyles.Add(new RowStyle());
             cardPaymentList.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            cardPaymentList.Size = new Size(729, 260);
+            cardPaymentList.Size = new Size(750, 260);
             cardPaymentList.TabIndex = 3;
             // 
             // lblPaymentListTitle
@@ -1734,7 +1734,7 @@ namespace FixFlow
             dgvPayments.RowHeadersVisible = false;
             dgvPayments.RowHeadersWidth = 51;
             dgvPayments.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPayments.Size = new Size(689, 161);
+            dgvPayments.Size = new Size(710, 161);
             dgvPayments.TabIndex = 2;
             dgvPayments.CellContentClick += dgvPayments_CellContentClick;
             // 
@@ -1775,7 +1775,7 @@ namespace FixFlow
             AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(241, 245, 249);
-            ClientSize = new Size(1034, 591);
+            ClientSize = new Size(1034, 1055);
             Controls.Add(pnlContent);
             Controls.Add(pnlPaymentTitle);
             Controls.Add(pnlSidebar);

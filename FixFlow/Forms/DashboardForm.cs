@@ -69,14 +69,14 @@ namespace FixFlow
 
         private void btnExit_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            AppNavigator.Exit();
         }
 
         private void NavigateTo(Form form)
         {
-            form.FormClosed += (_, _) => { Show(); LoadDashboard(); };
-            form.Show();
-            Hide();
+            // Single-active-module navigation: the next module replaces this one,
+            // and this one is closed and disposed (never hidden).
+            AppNavigator.NavigateTo(this, form);
         }
 
         private void lblTitle_Click(object sender, EventArgs e) { }

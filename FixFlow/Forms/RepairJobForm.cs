@@ -117,7 +117,8 @@ namespace FixFlow
                     throw new InvalidOperationException("Select a device and technician.");
 
                 var job = new RepairJob(device.Id, technician.TechnicianID,
-                    dtpDateReceived.Value, txtReportedProblem.Text) { RepairID = SelectedRepairId };
+                    dtpDateReceived.Value, txtReportedProblem.Text)
+                { RepairID = SelectedRepairId };
                 _repairs.UpdateJob(job);
                 MessageBox.Show("Repair job updated successfully.", "Success");
                 LoadJobs();
@@ -250,13 +251,13 @@ namespace FixFlow
         private void btnRepairJobs_Click(object sender, EventArgs e) => LoadJobs();
         private void btnPayments_Click(object sender, EventArgs e) => NavigateTo(new PaymentForm());
         private void btnHistory_Click(object sender, EventArgs e) => NavigateTo(new RepairHistoryForm());
-        private void btnExit_Click(object sender, EventArgs e) => Application.Exit();
+        private void btnExit_Click(object sender, EventArgs e) => AppNavigator.Exit();
 
         private void NavigateTo(Form form)
         {
-            form.FormClosed += (_, _) => { Show(); RefreshFormData(); };
-            form.Show();
-            Hide();
+            // Single-active-module navigation: the next module replaces this one,
+            // and this one is closed and disposed (never hidden).
+            AppNavigator.NavigateTo(this, form);
         }
 
         private sealed class DeviceChoice

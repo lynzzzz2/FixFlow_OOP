@@ -39,6 +39,10 @@ namespace FixFlow
 
                 button.MouseUp += (_, _) =>
                 {
+                    // A sidebar click can close and dispose this form before MouseUp fires.
+                    if (button.IsDisposed)
+                        return;
+
                     if (button.Tag is Point originalLocation)
                     {
                         button.Location = originalLocation;
