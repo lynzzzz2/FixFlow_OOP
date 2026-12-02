@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 
 namespace FixFlow
 {
@@ -15,7 +15,7 @@ namespace FixFlow
             using var command = connection.CreateCommand();
             command.CommandText = @"INSERT INTO Customers (FullName, Phone, Email, Address)
                                     VALUES (@name, @phone, @email, @address);
-                                    SELECT last_insert_rowid();";
+                                    SELECT SCOPE_IDENTITY();";
             AddFields(command, customer);
             customer.CustomerID = Convert.ToInt32(command.ExecuteScalar());
             return customer.CustomerID;
@@ -61,7 +61,7 @@ namespace FixFlow
             {
                 command.ExecuteNonQuery();
             }
-            catch (SqliteException ex) when (DatabaseHelper.IsConstraintError(ex))
+            catch (SqlException ex) when (DatabaseHelper.IsConstraintError(ex))
             {
                 throw new InvalidOperationException(
                     "This customer cannot be deleted because other records depend on them.");
@@ -93,7 +93,7 @@ namespace FixFlow
             using var command = connection.CreateCommand();
             command.CommandText = $@"SELECT {SelectColumns} FROM Customers
                                      WHERE FullName LIKE @kw OR Phone LIKE @kw
-                                        OR IFNULL(Email, '') LIKE @kw OR IFNULL(Address, '') LIKE @kw
+                                        OR ISNULL(Email, '') LIKE @kw OR ISNULL(Address, '') LIKE @kw
                                      ORDER BY FullName;";
             command.Parameters.AddWithValue("@kw", DatabaseHelper.Like(keyword));
             return ReadList(command);
@@ -101,7 +101,7 @@ namespace FixFlow
 
         // ---------- helpers ----------
 
-        private static void AddFields(SqliteCommand command, Customer customer)
+        private static void AddFields(SqlCommand command, Customer customer)
         {
             command.Parameters.AddWithValue("@name", customer.FullName);
             command.Parameters.AddWithValue("@phone", customer.Phone);
@@ -112,7 +112,7 @@ namespace FixFlow
         private static string? NullIfBlank(string? text) =>
             string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
-        private static List<Customer> ReadList(SqliteCommand command)
+        private static List<Customer> ReadList(SqlCommand command)
         {
             var items = new List<Customer>();
             using var reader = command.ExecuteReader();
@@ -120,7 +120,7 @@ namespace FixFlow
             return items;
         }
 
-        private static Customer ReadCustomer(SqliteDataReader reader)
+        private static Customer ReadCustomer(SqlDataReader reader)
         {
             var customer = new Customer(
                 reader.GetString(1),

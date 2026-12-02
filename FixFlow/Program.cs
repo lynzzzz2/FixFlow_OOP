@@ -13,7 +13,7 @@ namespace FixFlow
 
             try
             {
-                // Initialize the SQLite database
+                // Connect to SQL Server (creates the database and tables on first run)
                 DatabaseHelper.InitializeDatabase();
 
                 // Open the main Dashboard
@@ -23,7 +23,8 @@ namespace FixFlow
             {
                 MessageBox.Show(
                     "FixFlow could not start because of a database error.\n\n" +
-                    ex.Message,
+                    ex.Message + "\n\n" +
+                    "Check the server name in appsettings.json and that SQL Server is running.",
                     "FixFlow Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error

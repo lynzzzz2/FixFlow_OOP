@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-    
+
 namespace FixFlow
 {
     // All SQL for the Payments table. AmountPaid is stored as INTEGER cents.
@@ -29,7 +29,7 @@ namespace FixFlow
             command.Transaction = transaction;
             command.CommandText = @"INSERT INTO Payments (RepairID, AmountPaid, PaymentDate, PaymentMethod)
                                     VALUES (@repair, @amount, @date, @method);
-                                    SELECT last_insert_rowid();";
+                                    SELECT SCOPE_IDENTITY();";
             command.Parameters.AddWithValue("@repair", payment.RepairID);
             command.Parameters.AddWithValue("@amount", amount);
             command.Parameters.AddWithValue("@date", DatabaseHelper.ToDbDate(payment.PaymentDate));
@@ -56,7 +56,7 @@ namespace FixFlow
                 var payment = new Payment(
                     reader.GetInt32(1),
                     BillingService.FromCents(reader.GetInt64(2)),
-                    DatabaseHelper.FromDbDate(reader.GetString(3)),
+                    reader.GetDateTime(3),
                     reader.GetString(4));
                 payment.PaymentID = reader.GetInt32(0);
                 items.Add(payment);
@@ -89,16 +89,16 @@ namespace FixFlow
             command.CommandText = @"
                 SELECT p.PaymentID, p.RepairID,
                        c.FullName AS Customer,
-                       dv.Brand || ' ' || dv.Model AS Device,
+                       dv.Brand + ' ' + dv.Model AS Device,
                        ROUND(p.AmountPaid / 100.0, 2) AS Amount,
-                       p.PaymentDate AS Date,
-                       p.PaymentMethod AS Method
+                       CONVERT(varchar(10), p.PaymentDate, 23) AS [Date],
+                       p.PaymentMethod AS [Method]
                 FROM Payments p
                 JOIN RepairJobs r ON r.RepairID = p.RepairID
                 JOIN Devices dv   ON dv.DeviceID = r.DeviceID
                 JOIN Customers c  ON c.CustomerID = dv.CustomerID
                 WHERE c.FullName LIKE @kw OR dv.Brand LIKE @kw OR dv.Model LIKE @kw
-                   OR p.PaymentMethod LIKE @kw OR CAST(p.RepairID AS TEXT) LIKE @kw
+                   OR p.PaymentMethod LIKE @kw OR CAST(p.RepairID AS NVARCHAR(20)) LIKE @kw
                 ORDER BY p.PaymentID DESC;";
             command.Parameters.AddWithValue("@kw", DatabaseHelper.Like(keyword));
 

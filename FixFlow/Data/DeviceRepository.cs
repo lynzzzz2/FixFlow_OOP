@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 
 namespace FixFlow
 {
@@ -30,7 +30,7 @@ namespace FixFlow
             command.CommandText = @"INSERT INTO Devices
                                         (CustomerID, DeviceType, Brand, Model, SerialNumber, ConditionNote)
                                     VALUES (@customer, @type, @brand, @model, @serial, @note);
-                                    SELECT last_insert_rowid();";
+                                    SELECT SCOPE_IDENTITY();";
             AddFields(command, device);
             device.DeviceID = Convert.ToInt32(command.ExecuteScalar());
             return device.DeviceID;
@@ -77,7 +77,7 @@ namespace FixFlow
             {
                 command.ExecuteNonQuery();
             }
-            catch (SqliteException ex) when (DatabaseHelper.IsConstraintError(ex))
+            catch (SqlException ex) when (DatabaseHelper.IsConstraintError(ex))
             {
                 throw new InvalidOperationException(
                     "This device cannot be deleted because other records depend on it.");
@@ -122,7 +122,7 @@ namespace FixFlow
                                     FROM Devices d
                                     JOIN Customers c ON c.CustomerID = d.CustomerID
                                     WHERE d.Brand LIKE @kw OR d.Model LIKE @kw
-                                       OR IFNULL(d.SerialNumber, '') LIKE @kw
+                                       OR ISNULL(d.SerialNumber, '') LIKE @kw
                                        OR d.DeviceType LIKE @kw OR c.FullName LIKE @kw
                                     ORDER BY d.Brand, d.Model;";
             command.Parameters.AddWithValue("@kw", DatabaseHelper.Like(keyword));
@@ -135,14 +135,14 @@ namespace FixFlow
         {
             using var connection = DatabaseHelper.GetConnection();
             using var command = connection.CreateCommand();
-            command.CommandText = @"SELECT d.DeviceID, c.FullName AS Owner, d.DeviceType AS Type,
-                                           (d.Brand || ' ' || d.Model) AS BrandModel,
+            command.CommandText = @"SELECT d.DeviceID, c.FullName AS [Owner], d.DeviceType AS [Type],
+                                           (d.Brand + ' ' + d.Model) AS BrandModel,
                                            d.SerialNumber AS Serial,
-                                           d.ConditionNote AS Condition
+                                           d.ConditionNote AS [Condition]
                                     FROM Devices d
                                     JOIN Customers c ON c.CustomerID = d.CustomerID
                                     WHERE d.Brand LIKE @kw OR d.Model LIKE @kw
-                                       OR IFNULL(d.SerialNumber, '') LIKE @kw
+                                       OR ISNULL(d.SerialNumber, '') LIKE @kw
                                        OR d.DeviceType LIKE @kw OR c.FullName LIKE @kw
                                     ORDER BY d.DeviceID DESC;";
             command.Parameters.AddWithValue("@kw", DatabaseHelper.Like(keyword));
@@ -155,7 +155,7 @@ namespace FixFlow
 
         // ---------- helpers ----------
 
-        private static void AddFields(SqliteCommand command, Device device)
+        private static void AddFields(SqlCommand command, Device device)
         {
             command.Parameters.AddWithValue("@customer", device.CustomerID);
             command.Parameters.AddWithValue("@type", device.GetDeviceType());
@@ -168,7 +168,7 @@ namespace FixFlow
         private static string? BlankToNull(string? text) =>
             string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
-        private static List<Device> ReadList(SqliteCommand command)
+        private static List<Device> ReadList(SqlCommand command)
         {
             var items = new List<Device>();
             using var reader = command.ExecuteReader();
@@ -176,7 +176,7 @@ namespace FixFlow
             return items;
         }
 
-        private static Device ReadDevice(SqliteDataReader reader)
+        private static Device ReadDevice(SqlDataReader reader)
         {
             Device device = CreateDevice(
                 reader.GetString(2),

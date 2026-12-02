@@ -1,99 +1,146 @@
 using System;
-using System.Globalization;
 using System.IO;
-using Microsoft.Data.Sqlite;
+using System.Text.Json;
+using Microsoft.Data.SqlClient;
 
 namespace FixFlow
 {
-    // Handles the SQLite connection, database creation, and small shared helpers.
+    // Handles the SQL Server connection, database creation, and small shared helpers.
     // All SQL for the actual features lives in the repository classes.
     public static class DatabaseHelper
     {
-        private static readonly string DatabaseFolder =
-            Path.Combine(AppContext.BaseDirectory, "Database");
+        private static readonly string SchemaPath =
+            Path.Combine(AppContext.BaseDirectory, "Database", "schema.sql");
 
-        // The database file sits next to schema.sql, inside the app's Database folder.
-        public static readonly string DatabasePath =
-            Path.Combine(DatabaseFolder, "FixFlow_DB.db");
+        // Read once from appsettings.json (or appsettings.local.json if it exists).
+        private static readonly string ConnectionString = LoadConnectionString();
 
-        private const string DateFormat = "yyyy-MM-dd";
-
-        public static SqliteConnection GetConnection()
+        public static SqlConnection GetConnection()
         {
-            var builder = new SqliteConnectionStringBuilder
-            {
-                DataSource = DatabasePath,
-                Mode = SqliteOpenMode.ReadWriteCreate
-            };
-
-            var connection = new SqliteConnection(builder.ToString());
+            var connection = new SqlConnection(ConnectionString);
             connection.Open();
-
-            using var command = connection.CreateCommand();
-            command.CommandText = "PRAGMA foreign_keys = ON;";
-            command.ExecuteNonQuery();
-
             return connection;
         }
 
-        // Creates the tables (if missing) and adds demo data the very first time.
+        // Finds the connection string. appsettings.local.json (not committed to git)
+        // overrides appsettings.json so each teammate can use their own server name.
+        private static string LoadConnectionString()
+        {
+            string? text =
+                ReadConnectionString(Path.Combine(AppContext.BaseDirectory, "appsettings.local.json"))
+                ?? ReadConnectionString(Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
+
+            if (string.IsNullOrWhiteSpace(text))
+                throw new InvalidOperationException(
+                    "No connection string found. Add ConnectionStrings:FixFlow to appsettings.json.");
+
+            if (text.Contains("YOUR_SERVER_NAME", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException(
+                    "Open appsettings.json and replace YOUR_SERVER_NAME with your SQL Server name.");
+
+            return text;
+        }
+
+        private static string? ReadConnectionString(string path)
+        {
+            if (!File.Exists(path)) return null;
+            using var doc = JsonDocument.Parse(File.ReadAllText(path));
+            if (doc.RootElement.TryGetProperty("ConnectionStrings", out var section) &&
+                section.TryGetProperty("FixFlow", out var value))
+                return value.GetString();
+            return null;
+        }
+
+        // Creates the database itself if it does not exist yet (connects to "master" first).
+        private static void EnsureDatabaseExists()
+        {
+            var builder = new SqlConnectionStringBuilder(ConnectionString);
+            string databaseName = builder.InitialCatalog;
+            if (string.IsNullOrWhiteSpace(databaseName))
+                throw new InvalidOperationException("The connection string needs a Database= name.");
+
+            builder.InitialCatalog = "master";
+            using var connection = new SqlConnection(builder.ToString());
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = @"IF DB_ID(@name) IS NULL
+                                    BEGIN
+                                        DECLARE @sql NVARCHAR(300) = N'CREATE DATABASE ' + QUOTENAME(@name);
+                                        EXEC (@sql);
+                                    END";
+            command.Parameters.AddWithValue("@name", databaseName);
+            command.ExecuteNonQuery();
+        }
+
+        // Creates the database and tables (if missing) and adds demo data the very first time.
         public static void InitializeDatabase()
         {
-            // A database file that already exists may contain user data that was intentionally deleted.
-            // Only a brand-new database should receive the initial demo records.
-            bool databaseAlreadyExisted = File.Exists(DatabasePath);
-            Directory.CreateDirectory(DatabaseFolder);
+            EnsureDatabaseExists();
 
-            string schemaPath = Path.Combine(DatabaseFolder, "schema.sql");
-            if (!File.Exists(schemaPath))
-                throw new FileNotFoundException("schema.sql was not found.", schemaPath);
+            // Tables that already exist may contain user data that was intentionally deleted.
+            // Only a brand-new set of tables should receive the initial demo records.
+            bool tablesAlreadyExisted;
+            using (var connection = GetConnection())
+            using (var check = connection.CreateCommand())
+            {
+                check.CommandText = "SELECT CASE WHEN OBJECT_ID(N'dbo.Customers', N'U') IS NULL THEN 0 ELSE 1 END;";
+                tablesAlreadyExisted = Convert.ToInt32(check.ExecuteScalar()) == 1;
+            }
+
+            if (!File.Exists(SchemaPath))
+                throw new FileNotFoundException("schema.sql was not found.", SchemaPath);
 
             using (var connection = GetConnection())
             using (var command = connection.CreateCommand())
             {
-                command.CommandText = File.ReadAllText(schemaPath) + @"
-                    CREATE TABLE IF NOT EXISTS AppMetadata (
-                        [Key] TEXT PRIMARY KEY,
-                        [Value] TEXT NOT NULL
-                    );";
+                command.CommandText = File.ReadAllText(SchemaPath);
                 command.ExecuteNonQuery();
             }
 
-            SeedSampleData(allowInitialSeed: !databaseAlreadyExisted);
+            SeedSampleData(allowInitialSeed: !tablesAlreadyExisted);
         }
 
-        // Deletes the database file so it is rebuilt (with demo data) on next start.
-        // Call this only before the app opens any forms, or restart the app after.
+        // Drops every table so they are rebuilt (with demo data) by InitializeDatabase.
         public static void ResetDatabase()
         {
-            SqliteConnection.ClearAllPools();
-            if (File.Exists(DatabasePath)) File.Delete(DatabasePath);
+            using (var connection = GetConnection())
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = @"DROP TABLE IF EXISTS dbo.Payments;
+                                        DROP TABLE IF EXISTS dbo.RepairDetails;
+                                        DROP TABLE IF EXISTS dbo.RepairJobs;
+                                        DROP TABLE IF EXISTS dbo.Devices;
+                                        DROP TABLE IF EXISTS dbo.Technicians;
+                                        DROP TABLE IF EXISTS dbo.Customers;
+                                        DROP TABLE IF EXISTS dbo.AppMetadata;";
+                command.ExecuteNonQuery();
+            }
             InitializeDatabase();
         }
 
         // ---------- Shared helpers used by the repositories ----------
 
-        public static string ToDbDate(DateTime date) =>
-            date.ToString(DateFormat, CultureInfo.InvariantCulture);
+        // Dates are DATE columns, so only the date part is sent.
+        public static DateTime ToDbDate(DateTime date) => date.Date;
 
-        public static DateTime FromDbDate(string text) =>
-            DateTime.Parse(text, CultureInfo.InvariantCulture);
+        // "[" is a wildcard in SQL Server LIKE, so it is escaped.
+        public static string Like(string? keyword) =>
+            "%" + (keyword ?? "").Trim().Replace("[", "[[]") + "%";
 
-        public static string Like(string? keyword) => "%" + (keyword ?? "").Trim() + "%";
-
-        // SQLite error code 19 = constraint violation (foreign key, unique, check).
-        public static bool IsConstraintError(SqliteException ex) => ex.SqliteErrorCode == 19;
+        // 547 = foreign key / check violation, 2627 and 2601 = duplicate key.
+        public static bool IsConstraintError(SqlException ex) =>
+            ex.Number == 547 || ex.Number == 2627 || ex.Number == 2601;
 
         // Returns the bill (labor + parts) and total payments of a repair job, in cents.
         public static (long TotalCents, long PaidCents) GetBillCents(
-            SqliteConnection connection, int repairId, SqliteTransaction? transaction = null)
+            SqlConnection connection, int repairId, SqlTransaction? transaction = null)
         {
             using var command = connection.CreateCommand();
             command.Transaction = transaction;
             command.CommandText = @"
                 SELECT
-                    IFNULL((SELECT LaborCost + PartsCost FROM RepairDetails WHERE RepairID = @id), 0),
-                    IFNULL((SELECT SUM(AmountPaid) FROM Payments WHERE RepairID = @id), 0);";
+                    ISNULL((SELECT LaborCost + PartsCost FROM RepairDetails WHERE RepairID = @id), 0),
+                    ISNULL((SELECT SUM(AmountPaid) FROM Payments WHERE RepairID = @id), 0);";
             command.Parameters.AddWithValue("@id", repairId);
 
             using var reader = command.ExecuteReader();
@@ -109,7 +156,7 @@ namespace FixFlow
             using (var connection = GetConnection())
             using (var check = connection.CreateCommand())
             {
-                check.CommandText = "SELECT COUNT(*) FROM AppMetadata WHERE [Key] = 'SampleDataSeeded';";
+                check.CommandText = "SELECT COUNT(*) FROM AppMetadata WHERE [Key] = N'SampleDataSeeded';";
                 if (Convert.ToInt32(check.ExecuteScalar()) > 0) return;
             }
 
@@ -167,8 +214,8 @@ namespace FixFlow
         {
             using var connection = GetConnection();
             using var command = connection.CreateCommand();
-            command.CommandText = @"INSERT OR REPLACE INTO AppMetadata ([Key], [Value])
-                                    VALUES ('SampleDataSeeded', '1');";
+            command.CommandText = @"IF NOT EXISTS (SELECT 1 FROM AppMetadata WHERE [Key] = N'SampleDataSeeded')
+                                        INSERT INTO AppMetadata ([Key], [Value]) VALUES (N'SampleDataSeeded', N'1');";
             command.ExecuteNonQuery();
         }
     }

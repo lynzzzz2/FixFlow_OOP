@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 
 namespace FixFlow
 {
@@ -24,7 +24,7 @@ namespace FixFlow
                 command.CommandText = @"INSERT INTO RepairJobs
                                             (DeviceID, TechnicianID, DateReceived, ProblemDescription, Status)
                                         VALUES (@device, @tech, @date, @problem, @status);
-                                        SELECT last_insert_rowid();";
+                                        SELECT SCOPE_IDENTITY();";
                 command.Parameters.AddWithValue("@device", job.DeviceID);
                 command.Parameters.AddWithValue("@tech", job.TechnicianID);
                 command.Parameters.AddWithValue("@date", DatabaseHelper.ToDbDate(job.DateReceived));
@@ -153,7 +153,7 @@ namespace FixFlow
             var job = new RepairJob(
                 reader.GetInt32(1),
                 reader.GetInt32(2),
-                DatabaseHelper.FromDbDate(reader.GetString(3)),
+                reader.GetDateTime(3),
                 reader.GetString(4));
             job.RepairID = reader.GetInt32(0);
             job.LoadPersistedStatus(reader.GetString(5));
@@ -173,13 +173,13 @@ namespace FixFlow
             command.CommandText = @"
                 SELECT r.RepairID,
                        c.FullName AS Customer,
-                       dv.DeviceType || ' - ' || dv.Brand || ' ' || dv.Model AS Device,
+                       dv.DeviceType + ' - ' + dv.Brand + ' ' + dv.Model AS Device,
                        t.FullName AS Technician,
-                       r.DateReceived,
+                       CONVERT(varchar(10), r.DateReceived, 23) AS DateReceived,
                        r.Status,
                        r.ProblemDescription,
-                       IFNULL(d.LaborCost + d.PartsCost, 0) AS TotalCents,
-                       IFNULL((SELECT SUM(p.AmountPaid) FROM Payments p
+                       ISNULL(d.LaborCost + d.PartsCost, 0) AS TotalCents,
+                       ISNULL((SELECT SUM(p.AmountPaid) FROM Payments p
                                WHERE p.RepairID = r.RepairID), 0) AS PaidCents
                 FROM RepairJobs r
                 JOIN Devices dv     ON dv.DeviceID = r.DeviceID
@@ -187,7 +187,7 @@ namespace FixFlow
                 JOIN Technicians t  ON t.TechnicianID = r.TechnicianID
                 LEFT JOIN RepairDetails d ON d.RepairID = r.RepairID
                 WHERE (c.FullName LIKE @kw OR dv.Brand LIKE @kw OR dv.Model LIKE @kw
-                       OR IFNULL(dv.SerialNumber, '') LIKE @kw OR t.FullName LIKE @kw
+                       OR ISNULL(dv.SerialNumber, '') LIKE @kw OR t.FullName LIKE @kw
                        OR r.ProblemDescription LIKE @kw OR r.Status LIKE @kw)
                   AND (@status = '' OR r.Status = @status)
                 ORDER BY r.RepairID DESC;";
@@ -328,7 +328,7 @@ namespace FixFlow
 
         // ---------- helpers ----------
 
-        private static string? GetStatus(SqliteConnection connection, int repairId)
+        private static string? GetStatus(SqlConnection connection, int repairId)
         {
             using var command = connection.CreateCommand();
             command.CommandText = "SELECT Status FROM RepairJobs WHERE RepairID = @id;";

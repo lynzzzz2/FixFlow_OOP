@@ -1,87 +1,98 @@
-PRAGMA foreign_keys = ON;
+-- FixFlow schema for SQL Server (T-SQL). Safe to run more than once.
+-- AmountPaid / LaborCost / PartsCost are stored as BIGINT cents.
 
-CREATE TABLE IF NOT EXISTS Customers (
-    CustomerID INTEGER PRIMARY KEY AUTOINCREMENT,
-    FullName TEXT NOT NULL,
-    Phone TEXT NOT NULL,
-    Email TEXT,
-    Address TEXT
+use Lynze_db;
+
+IF OBJECT_ID(N'dbo.Customers', N'U') IS NULL
+CREATE TABLE dbo.Customers (
+    CustomerID INT IDENTITY(1,1) PRIMARY KEY,
+    FullName   NVARCHAR(150) NOT NULL,
+    Phone      NVARCHAR(50)  NOT NULL,
+    Email      NVARCHAR(150) NULL,
+    Address    NVARCHAR(300) NULL
 );
 
-CREATE TABLE IF NOT EXISTS Devices (
-    DeviceID INTEGER PRIMARY KEY AUTOINCREMENT,
-    CustomerID INTEGER NOT NULL,
-    DeviceType TEXT NOT NULL CHECK (DeviceType IN ('Laptop', 'Desktop')),
-    Brand TEXT NOT NULL,
-    Model TEXT NOT NULL,
-    SerialNumber TEXT,
-    ConditionNote TEXT,
-    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID) ON DELETE RESTRICT
+IF OBJECT_ID(N'dbo.Devices', N'U') IS NULL
+CREATE TABLE dbo.Devices (
+    DeviceID      INT IDENTITY(1,1) PRIMARY KEY,
+    CustomerID    INT NOT NULL,
+    DeviceType    NVARCHAR(20)  NOT NULL CHECK (DeviceType IN (N'Laptop', N'Desktop')),
+    Brand         NVARCHAR(100) NOT NULL,
+    Model         NVARCHAR(100) NOT NULL,
+    SerialNumber  NVARCHAR(100) NULL,
+    ConditionNote NVARCHAR(500) NULL,
+    FOREIGN KEY (CustomerID) REFERENCES dbo.Customers(CustomerID) ON DELETE NO ACTION
 );
 
-CREATE TABLE IF NOT EXISTS Technicians (
-    TechnicianID INTEGER PRIMARY KEY AUTOINCREMENT,
-    FullName TEXT NOT NULL,
-    Specialization TEXT NOT NULL,
-    Phone TEXT
+IF OBJECT_ID(N'dbo.Technicians', N'U') IS NULL
+CREATE TABLE dbo.Technicians (
+    TechnicianID   INT IDENTITY(1,1) PRIMARY KEY,
+    FullName       NVARCHAR(150) NOT NULL,
+    Specialization NVARCHAR(100) NOT NULL,
+    Phone          NVARCHAR(50)  NULL
 );
 
-CREATE TABLE IF NOT EXISTS RepairJobs (
-    RepairID INTEGER PRIMARY KEY AUTOINCREMENT,
-    DeviceID INTEGER NOT NULL,
-    TechnicianID INTEGER NOT NULL,
-    DateReceived TEXT NOT NULL,
-    ProblemDescription TEXT NOT NULL,
-    Status TEXT NOT NULL CHECK (Status IN
-      ('Received', 'Diagnosing', 'In Progress', 'Waiting for Parts', 'Completed', 'Released')),
-    FOREIGN KEY (DeviceID) REFERENCES Devices(DeviceID) ON DELETE RESTRICT,
-    FOREIGN KEY (TechnicianID) REFERENCES Technicians(TechnicianID) ON DELETE RESTRICT
+IF OBJECT_ID(N'dbo.RepairJobs', N'U') IS NULL
+CREATE TABLE dbo.RepairJobs (
+    RepairID           INT IDENTITY(1,1) PRIMARY KEY,
+    DeviceID           INT NOT NULL,
+    TechnicianID       INT NOT NULL,
+    DateReceived       DATE NOT NULL,
+    ProblemDescription NVARCHAR(1000) NOT NULL,
+    Status             NVARCHAR(30) NOT NULL CHECK (Status IN
+      (N'Received', N'Diagnosing', N'In Progress', N'Waiting for Parts', N'Completed', N'Released')),
+    FOREIGN KEY (DeviceID)     REFERENCES dbo.Devices(DeviceID)         ON DELETE NO ACTION,
+    FOREIGN KEY (TechnicianID) REFERENCES dbo.Technicians(TechnicianID) ON DELETE NO ACTION
 );
 
-CREATE TABLE IF NOT EXISTS RepairDetails (
-    DetailID INTEGER PRIMARY KEY AUTOINCREMENT,
-    RepairID INTEGER NOT NULL UNIQUE,
-    Diagnosis TEXT,
-    RepairNotes TEXT,
-    LaborCost INTEGER NOT NULL DEFAULT 0,
-    PartsCost INTEGER NOT NULL DEFAULT 0,
-    FOREIGN KEY (RepairID) REFERENCES RepairJobs(RepairID) ON DELETE RESTRICT
+IF OBJECT_ID(N'dbo.RepairDetails', N'U') IS NULL
+CREATE TABLE dbo.RepairDetails (
+    DetailID    INT IDENTITY(1,1) PRIMARY KEY,
+    RepairID    INT NOT NULL UNIQUE,
+    Diagnosis   NVARCHAR(1000) NULL,
+    RepairNotes NVARCHAR(1000) NULL,
+    LaborCost   BIGINT NOT NULL DEFAULT 0,
+    PartsCost   BIGINT NOT NULL DEFAULT 0,
+    FOREIGN KEY (RepairID) REFERENCES dbo.RepairJobs(RepairID) ON DELETE NO ACTION
 );
 
-CREATE TABLE IF NOT EXISTS Payments (
-    PaymentID INTEGER PRIMARY KEY AUTOINCREMENT,
-    RepairID INTEGER NOT NULL,
-    AmountPaid INTEGER NOT NULL CHECK (AmountPaid > 0),
-    PaymentDate TEXT NOT NULL,
-    PaymentMethod TEXT NOT NULL,
-    FOREIGN KEY (RepairID) REFERENCES RepairJobs(RepairID) ON DELETE RESTRICT
+IF OBJECT_ID(N'dbo.Payments', N'U') IS NULL
+CREATE TABLE dbo.Payments (
+    PaymentID     INT IDENTITY(1,1) PRIMARY KEY,
+    RepairID      INT NOT NULL,
+    AmountPaid    BIGINT NOT NULL CHECK (AmountPaid > 0),
+    PaymentDate   DATE NOT NULL,
+    PaymentMethod NVARCHAR(50) NOT NULL,
+    FOREIGN KEY (RepairID) REFERENCES dbo.RepairJobs(RepairID) ON DELETE NO ACTION
+);
+
+IF OBJECT_ID(N'dbo.AppMetadata', N'U') IS NULL
+CREATE TABLE dbo.AppMetadata (
+    [Key]   NVARCHAR(100) NOT NULL PRIMARY KEY,
+    [Value] NVARCHAR(200) NOT NULL
 );
 
 -- Indexes: speed up the joins and searches used by the repositories.
-CREATE INDEX IF NOT EXISTS idx_devices_customer  ON Devices(CustomerID);
-CREATE INDEX IF NOT EXISTS idx_repairs_device    ON RepairJobs(DeviceID);
-CREATE INDEX IF NOT EXISTS idx_repairs_tech      ON RepairJobs(TechnicianID);
-CREATE INDEX IF NOT EXISTS idx_repairs_status    ON RepairJobs(Status);
-CREATE INDEX IF NOT EXISTS idx_payments_repair   ON Payments(RepairID);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'idx_devices_customer' AND object_id = OBJECT_ID(N'dbo.Devices'))
+    CREATE INDEX idx_devices_customer ON dbo.Devices(CustomerID);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'idx_repairs_device' AND object_id = OBJECT_ID(N'dbo.RepairJobs'))
+    CREATE INDEX idx_repairs_device ON dbo.RepairJobs(DeviceID);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'idx_repairs_tech' AND object_id = OBJECT_ID(N'dbo.RepairJobs'))
+    CREATE INDEX idx_repairs_tech ON dbo.RepairJobs(TechnicianID);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'idx_repairs_status' AND object_id = OBJECT_ID(N'dbo.RepairJobs'))
+    CREATE INDEX idx_repairs_status ON dbo.RepairJobs(Status);
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'idx_payments_repair' AND object_id = OBJECT_ID(N'dbo.Payments'))
+    CREATE INDEX idx_payments_repair ON dbo.Payments(RepairID);
 
 -- Default technicians (inserted only once).
-INSERT INTO Technicians (FullName, Specialization, Phone)
-SELECT 'Juan Dela Cruz', 'General Repair', '09170000001'
-WHERE NOT EXISTS (
-    SELECT 1 FROM Technicians
-    WHERE FullName = 'Juan Dela Cruz'
-);
+IF NOT EXISTS (SELECT 1 FROM dbo.Technicians WHERE FullName = N'Juan Dela Cruz')
+    INSERT INTO dbo.Technicians (FullName, Specialization, Phone)
+    VALUES (N'Juan Dela Cruz', N'General Repair', N'09170000001');
 
-INSERT INTO Technicians (FullName, Specialization, Phone)
-SELECT 'Maria Reyes', 'Laptop Repair', '09170000002'
-WHERE NOT EXISTS (
-    SELECT 1 FROM Technicians
-     WHERE FullName = 'Maria Reyes'
-);
+IF NOT EXISTS (SELECT 1 FROM dbo.Technicians WHERE FullName = N'Maria Reyes')
+    INSERT INTO dbo.Technicians (FullName, Specialization, Phone)
+    VALUES (N'Maria Reyes', N'Laptop Repair', N'09170000002');
 
-INSERT INTO Technicians (FullName, Specialization, Phone)
-SELECT 'Pedro Santos', 'Desktop Repair', '09170000003'
-WHERE NOT EXISTS (
-    SELECT 1 FROM Technicians
-    WHERE FullName = 'Pedro Santos'
-);
+IF NOT EXISTS (SELECT 1 FROM dbo.Technicians WHERE FullName = N'Pedro Santos')
+    INSERT INTO dbo.Technicians (FullName, Specialization, Phone)
+    VALUES (N'Pedro Santos', N'Desktop Repair', N'09170000003');
