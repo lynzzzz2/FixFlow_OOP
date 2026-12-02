@@ -228,9 +228,9 @@ namespace FixFlow
 
         private void NavigateTo(Form form)
         {
-            form.FormClosed += (_, _) => { Show(); LoadCustomers(); ClearFields(); };
-            form.Show();
-            Hide();
+            // Single-active-module navigation: the next module replaces this one,
+            // and this one is closed and disposed (never hidden).
+            AppNavigator.NavigateTo(this, form);
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -252,7 +252,7 @@ namespace FixFlow
             => NavigateTo(new RepairHistoryForm());
 
         private void btnExit_Click(object sender, EventArgs e)
-            => Application.Exit();
+            => AppNavigator.Exit();
 
         // Designer-only events
         private void pnlSidebar_Paint(object sender, PaintEventArgs e) { }

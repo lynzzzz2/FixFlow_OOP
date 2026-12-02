@@ -24,18 +24,18 @@ namespace FixFlow
     /// </summary>
     internal static class ModernTheme
     {
-        private static readonly Color SidebarBg   = Color.FromArgb(15, 23, 42);
-        private static readonly Color SidebarHot  = Color.FromArgb(30, 41, 59);
+        private static readonly Color SidebarBg = Color.FromArgb(15, 23, 42);
+        private static readonly Color SidebarHot = Color.FromArgb(30, 41, 59);
         private static readonly Color SidebarText = Color.FromArgb(203, 213, 225);
         private static readonly Color SidebarMute = Color.FromArgb(148, 163, 184);
-        private static readonly Color Accent      = Color.FromArgb(37, 99, 235);
-        private static readonly Color Line        = Color.FromArgb(226, 232, 240);
-        private static readonly Color InkText     = Color.FromArgb(15, 23, 42);
-        private static readonly Color LabelText   = Color.FromArgb(51, 65, 85);
-        private static readonly Color MutedText   = Color.FromArgb(100, 116, 139);
-        private static readonly Color Danger      = Color.FromArgb(220, 38, 38);
-        private static readonly Color Success     = Color.FromArgb(22, 163, 74);
-        private static readonly Color Warning     = Color.FromArgb(217, 119, 6);
+        private static readonly Color Accent = Color.FromArgb(37, 99, 235);
+        private static readonly Color Line = Color.FromArgb(226, 232, 240);
+        private static readonly Color InkText = Color.FromArgb(15, 23, 42);
+        private static readonly Color LabelText = Color.FromArgb(51, 65, 85);
+        private static readonly Color MutedText = Color.FromArgb(100, 116, 139);
+        private static readonly Color Danger = Color.FromArgb(220, 38, 38);
+        private static readonly Color Success = Color.FromArgb(22, 163, 74);
+        private static readonly Color Warning = Color.FromArgb(217, 119, 6);
 
         private static readonly Dictionary<string, Font> FontCache = new Dictionary<string, Font>();
 
@@ -59,12 +59,12 @@ namespace FixFlow
             form.SuspendLayout();
 
             string navName;
-            if (form is DashboardForm)        navName = "btnDashboard";
-            else if (form is CustomerForm)    navName = "btnCustomers";
-            else if (form is DeviceForm)      navName = "btnDevices";
-            else if (form is RepairJobForm)   navName = "btnRepairJobs";
-            else if (form is PaymentForm)     navName = "btnPayments";
-            else                              navName = "btnHistory";
+            if (form is DashboardForm) navName = "btnDashboard";
+            else if (form is CustomerForm) navName = "btnCustomers";
+            else if (form is DeviceForm) navName = "btnDevices";
+            else if (form is RepairJobForm) navName = "btnRepairJobs";
+            else if (form is PaymentForm) navName = "btnPayments";
+            else navName = "btnHistory";
 
             // Sidebar: icons + hover colours
             string[] names = { "btnDashboard", "btnCustomers", "btnDevices", "btnRepairJobs", "btnPayments", "btnHistory" };
@@ -151,8 +151,8 @@ namespace FixFlow
         {
             Color idleBack = active ? Accent : SidebarBg;
             Color idleFore = active ? Color.White : (isExit ? Color.FromArgb(252, 165, 165) : SidebarText);
-            Color hotBack  = active ? Accent : (isExit ? Color.FromArgb(127, 29, 29) : SidebarHot);
-            Color hotFore  = Color.White;
+            Color hotBack = active ? Accent : (isExit ? Color.FromArgb(127, 29, 29) : SidebarHot);
+            Color hotFore = Color.White;
             Color idleIconColor = active ? Color.White : (isExit ? Color.FromArgb(252, 165, 165) : SidebarMute);
 
             Bitmap idleIcon = NavIcon(iconKind, idleIconColor);
@@ -172,7 +172,14 @@ namespace FixFlow
             b.MouseEnter += (s, e) => paint(true);
             b.MouseLeave += (s, e) => paint(false);
             b.MouseDown += (s, e) => paint(true);
-            b.MouseUp += (s, e) => paint(b.ClientRectangle.Contains(b.PointToClient(Cursor.Position)));
+            b.MouseUp += (s, e) =>
+            {
+                // A sidebar click can close and dispose this form before MouseUp fires.
+                if (b.IsDisposed)
+                    return;
+
+                paint(b.ClientRectangle.Contains(b.PointToClient(Cursor.Position)));
+            };
             paint(false);
         }
 
