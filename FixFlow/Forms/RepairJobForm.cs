@@ -15,18 +15,11 @@ namespace FixFlow
         public RepairJobForm()
         {
             InitializeComponent();
-            ResponsiveLayout.ApplyShell(this, pnlSidebar, pnlRepairJobTitle, btnExit,
-                btnDashboard, btnCustomers, btnDevices, btnRepairJobs, btnPayments, btnHistory);
-            ResponsiveLayout.StretchWidth(pnlRepairJobDetails, txtDiagnosis, txtRepairNotes);
-            ResponsiveLayout.PinRight(btnClear);
-            ResponsiveLayout.FillGrid(dgvRepairJobs);
-            ActionButtonIcons.Apply(btnUpdate, ButtonIconType.Update);
-            ActionButtonIcons.Apply(btnClear, ButtonIconType.Clear);
-            ActionButtonIcons.Apply(btnSaveDetails, ButtonIconType.SaveDetails);
-            ActionButtonIcons.Apply(btnCreate, ButtonIconType.Create);
-            ActionButtonIcons.Apply(btnUpdateStatus, ButtonIconType.Update);
             SidebarAnimator.Attach(btnDashboard, btnCustomers, btnDevices,
                 btnRepairJobs, btnPayments, btnHistory, btnExit);
+            // UI-only restyle (colours, layout, fonts). No logic is changed.
+            ModernTheme.Finish(this);
+
             Load += RepairJobForm_Load;
             dgvRepairJobs.SelectionChanged += dgvRepairJobs_SelectionChanged;
         }
@@ -66,6 +59,13 @@ namespace FixFlow
             cboDevice.DataSource = list;
             cboDevice.DisplayMember = nameof(DeviceChoice.Display);
             cboDevice.ValueMember = nameof(DeviceChoice.Id);
+        }
+
+        private void RefreshFormData()
+        {
+            _allDevices = _devices.GetAll();
+            FillDeviceChoices();
+            LoadJobs();
         }
 
         private void LoadJobs()
@@ -254,7 +254,7 @@ namespace FixFlow
 
         private void NavigateTo(Form form)
         {
-            form.FormClosed += (_, _) => { Show(); LoadJobs(); };
+            form.FormClosed += (_, _) => { Show(); RefreshFormData(); };
             form.Show();
             Hide();
         }

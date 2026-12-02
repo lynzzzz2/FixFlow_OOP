@@ -136,7 +136,8 @@ namespace FixFlow
             using var connection = DatabaseHelper.GetConnection();
             using var command = connection.CreateCommand();
             command.CommandText = @"SELECT d.DeviceID, c.FullName AS Owner, d.DeviceType AS Type,
-                                           d.Brand, d.Model, d.SerialNumber AS Serial,
+                                           (d.Brand || ' ' || d.Model) AS BrandModel,
+                                           d.SerialNumber AS Serial,
                                            d.ConditionNote AS Condition
                                     FROM Devices d
                                     JOIN Customers c ON c.CustomerID = d.CustomerID

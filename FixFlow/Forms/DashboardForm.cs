@@ -15,104 +15,19 @@ namespace FixFlow
         public DashboardForm()
         {
             InitializeComponent();
-            ApplyResponsiveLayout();
             SidebarAnimator.Attach(btnDashboard, btnCustomers, btnDevices,
                 btnRepairJobs, btnPayments, btnHistory, btnExit);
+            // UI-only restyle (colours, layout, fonts). No logic is changed.
+            ModernTheme.Finish(this);
+
             Load += DashboardForm_Load;
         }
 
-        private void ApplyResponsiveLayout()
-        {
-            SuspendLayout();
-
-            // DPI scaling
-            AutoScaleDimensions = new SizeF(96F, 96F);
-            AutoScaleMode = AutoScaleMode.Dpi;
-
-            // Sidebar: stays on the left, full height
-            pnlSidebar.Dock = DockStyle.Left;
-            foreach (var b in new[] { btnDashboard, btnCustomers, btnDevices,
-                                      btnRepairJobs, btnPayments, btnHistory })
-                b.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlSidebar.Padding = new Padding(14, 0, 20, 24);
-            btnExit.Dock = DockStyle.Bottom;
-
-            // Title bar: stretches across the top
-            pnlCustomerTitle.Dock = DockStyle.Top;
-
-            // Stat box: 2-column table so labels and boxes never overlap
-            pnlTDashboard.Controls.Clear();
-            pnlTDashboard.AutoSize = true;
-            pnlTDashboard.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            pnlTDashboard.Anchor = AnchorStyles.Left;
-            pnlTDashboard.Padding = new Padding(10);
-
-            var stats = new TableLayoutPanel
-            {
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                ColumnCount = 2,
-                RowCount = 5,
-                BackColor = Color.Transparent,
-                Dock = DockStyle.Fill
-            };
-
-            var rows = new (Label lbl, TextBox txt)[]
-            {
-                (lblTCustomers, txtTCustomers),
-                (lblTDevices,   txtTDevices),
-                (lblRepairs,    txtRepairs),
-                (lblRelease,    txtRelease),
-                (lblBalance,    txtBalance),
-            };
-
-            for (int i = 0; i < rows.Length; i++)
-            {
-                var (lbl, txt) = rows[i];
-                lbl.AutoSize = true;
-                lbl.Anchor = AnchorStyles.Left;
-                lbl.Margin = new Padding(3, 6, 15, 6);
-                txt.Anchor = AnchorStyles.Left;
-                txt.Width = 220;
-                stats.Controls.Add(lbl, 0, i);
-                stats.Controls.Add(txt, 1, i);
-            }
-            pnlTDashboard.Controls.Add(stats);
-
-            // Recent Repair Jobs label + grid
-            lblRecentJobs.Anchor = AnchorStyles.Left;
-            lblRecentJobs.Margin = new Padding(3, 15, 3, 5);
-
-            dataGridView1.Dock = DockStyle.Fill;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
-            // Content area fills everything right of the sidebar and below the title
-            var root = new TableLayoutPanel
-            {
-                Dock = DockStyle.Fill,
-                ColumnCount = 1,
-                RowCount = 3,
-                BackColor = Color.Transparent,
-                Padding = new Padding(20)
-            };
-            root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-
-            root.Controls.Add(pnlTDashboard, 0, 0);
-            root.Controls.Add(lblRecentJobs, 0, 1);
-            root.Controls.Add(dataGridView1, 0, 2);
-
-            Controls.Add(root);
-
-            // Docking order: sidebar first, then title, then the fill area last
-            root.BringToFront();
-            pnlCustomerTitle.SendToBack();
-            pnlSidebar.SendToBack();
-
-            ResumeLayout(true);
-        }
+        // "How to use FixFlow" tiles: clicking one opens that page (same as the sidebar button).
+        private void step1_Click(object? sender, EventArgs e) => btnCustomers.PerformClick();
+        private void step2_Click(object? sender, EventArgs e) => btnDevices.PerformClick();
+        private void step3_Click(object? sender, EventArgs e) => btnRepairJobs.PerformClick();
+        private void step4_Click(object? sender, EventArgs e) => btnPayments.PerformClick();
 
         private void DashboardForm_Load(object? sender, EventArgs e) => LoadDashboard();
 

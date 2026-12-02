@@ -277,6 +277,18 @@ namespace FixFlow
             if (GetStatus(connection, details.RepairID) == "Released")
                 throw new InvalidOperationException("Released jobs cannot be edited.");
 
+            // Do not let an edited bill become smaller than payments already recorded.
+            var bill = DatabaseHelper.GetBillCents(connection, details.RepairID);
+            long newTotalCents = BillingService.ToCents(
+                BillingService.CalculateTotal(details.LaborCost, details.PartsCost));
+            if (newTotalCents < bill.PaidCents)
+            {
+                decimal alreadyPaid = BillingService.FromCents(bill.PaidCents);
+                throw new InvalidOperationException(
+                    $"The new repair total cannot be lower than the amount already paid ({alreadyPaid:C2}). " +
+                    "Increase the repair cost or review the recorded payments.");
+            }
+
             using var command = connection.CreateCommand();
             command.CommandText = @"UPDATE RepairDetails
                                     SET Diagnosis = @diagnosis, RepairNotes = @notes,

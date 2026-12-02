@@ -13,21 +13,14 @@ namespace FixFlow
         public DeviceForm()
         {
             InitializeComponent();
-            ResponsiveLayout.ApplyShell(this, pnlSidebar, pnlDeviceTitle, btnExit,
-                btnDashboard, btnCustomers, btnDevices, btnRepairJobs, btnPayments, btnHistory);
-            ResponsiveLayout.StretchWidth(pnlDeviceDetails, txtSearch, txtDeviceSummary);
-            ResponsiveLayout.PinRight(btnSearch, btnClear);
-            ResponsiveLayout.FillGrid(dgvDevices);
 
-            ActionButtonIcons.Apply(btnAdd, ButtonIconType.Add);
-            ActionButtonIcons.Apply(btnUpdate, ButtonIconType.Update);
-            ActionButtonIcons.Apply(btnDelete, ButtonIconType.Delete);
-            ActionButtonIcons.Apply(btnClear, ButtonIconType.Clear);
-            ActionButtonIcons.Apply(btnSearch, ButtonIconType.Search);
 
             SidebarAnimator.Attach(
                 btnDashboard, btnCustomers, btnDevices,
                 btnRepairJobs, btnPayments, btnHistory, btnExit);
+
+            // UI-only restyle (colours, layout, fonts). No logic is changed.
+            ModernTheme.Finish(this);
 
             Load += DeviceForm_Load;
         }
@@ -39,9 +32,14 @@ namespace FixFlow
             cboDeviceType.Items.Clear();
             cboDeviceType.Items.AddRange(new object[] { "Laptop", "Desktop" });
 
+            RefreshFormData();
+            ClearFields();
+        }
+
+        private void RefreshFormData()
+        {
             LoadCustomers();
             LoadDevices();
-            ClearFields();
         }
 
         private void LoadCustomers()
@@ -107,7 +105,7 @@ namespace FixFlow
                 customerId,
                 parts[0],
                 parts[1],
-                null,
+                txtSerialNumber.Text.Trim(),
                 txtCondition.Text.Trim());
         }
 
@@ -206,6 +204,7 @@ namespace FixFlow
             txtBrandModel.Clear();
             txtDeviceSummary.Clear();
             txtCondition.Clear();
+            txtSerialNumber.Clear();
             txtSearch.Clear();
 
             if (cboCustomer.Items.Count > 0)
@@ -235,6 +234,7 @@ namespace FixFlow
             txtDeviceID.Text = device.DeviceID.ToString();
             txtBrandModel.Text = device.Brand + " " + device.Model;
             txtCondition.Text = device.ConditionNote ?? "";
+            txtSerialNumber.Text = device.SerialNumber ?? "";
             txtDeviceSummary.Text = device.GetDeviceSummary();
 
             cboCustomer.SelectedValue = device.CustomerID;
@@ -252,7 +252,7 @@ namespace FixFlow
 
         private void NavigateTo(Form form)
         {
-            form.FormClosed += (_, _) => Show();
+            form.FormClosed += (_, _) => { Show(); RefreshFormData(); };
             form.Show();
             Hide();
         }

@@ -14,16 +14,11 @@ namespace FixFlow
         public PaymentForm()
         {
             InitializeComponent();
-            ResponsiveLayout.ApplyShell(this, pnlSidebar, pnlPaymentTitle, btnExit,
-                btnDashboard, btnCustomers, btnDevices, btnRepairJobs, btnPayments, btnHistory);
-            ResponsiveLayout.PinRight(pnlPaymentEntry, btnAdd, btnClear, btnSaveCost, btnRelease);
-            ResponsiveLayout.FillGrid(dgvPayments);
-            ActionButtonIcons.Apply(btnAdd, ButtonIconType.RecordPayment);
-            ActionButtonIcons.Apply(btnClear, ButtonIconType.Clear);
-            ActionButtonIcons.Apply(btnSaveCost, ButtonIconType.SaveCost);
-            ActionButtonIcons.Apply(btnRelease, ButtonIconType.Release);
             SidebarAnimator.Attach(btnDashboard, btnCustomers, btnDevices,
                 btnRepairJobs, btnPayments, btnHistory, btnExit);
+            // UI-only restyle (colours, layout, fonts). No logic is changed.
+            ModernTheme.Finish(this);
+
             Load += PaymentForm_Load;
         }
 

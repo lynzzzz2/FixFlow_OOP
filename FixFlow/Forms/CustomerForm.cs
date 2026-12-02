@@ -13,21 +13,14 @@ namespace FixFlow
         public CustomerForm()
         {
             InitializeComponent();
-            ResponsiveLayout.ApplyShell(this, pnlSidebar, pnlCustomerTitle, btnExit,
-                btnDashboard, btnCustomers, btnDevices, btnRepairJobs, btnPayments, btnHistory);
-            ResponsiveLayout.StretchWidth(pnlCustomerInfo, txtSearch);
-            ResponsiveLayout.PinRight(btnSearch, btnClear);
-            ResponsiveLayout.FillGrid(dgvCustomers);
 
-            ActionButtonIcons.Apply(btnSearch, ButtonIconType.Search);
-            ActionButtonIcons.Apply(btnAdd, ButtonIconType.Add);
-            ActionButtonIcons.Apply(btnUpdate, ButtonIconType.Update);
-            ActionButtonIcons.Apply(btnDelete, ButtonIconType.Delete);
-            ActionButtonIcons.Apply(btnClear, ButtonIconType.Clear);
 
             SidebarAnimator.Attach(
                 btnDashboard, btnCustomers, btnDevices,
                 btnRepairJobs, btnPayments, btnHistory, btnExit);
+
+            // UI-only restyle (colours, layout, fonts). No logic is changed.
+            ModernTheme.Finish(this);
 
             Load += CustomerForm_Load;
         }
@@ -235,7 +228,7 @@ namespace FixFlow
 
         private void NavigateTo(Form form)
         {
-            form.FormClosed += (_, _) => Show();
+            form.FormClosed += (_, _) => { Show(); LoadCustomers(); ClearFields(); };
             form.Show();
             Hide();
         }

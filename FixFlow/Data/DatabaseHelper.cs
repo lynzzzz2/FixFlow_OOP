@@ -39,6 +39,9 @@ namespace FixFlow
         // Creates the tables (if missing) and adds demo data the very first time.
         public static void InitializeDatabase()
         {
+            // A database file that already exists may contain user data that was intentionally deleted.
+            // Only a brand-new database should receive the initial demo records.
+            bool databaseAlreadyExisted = File.Exists(DatabasePath);
             Directory.CreateDirectory(DatabaseFolder);
 
             string schemaPath = Path.Combine(DatabaseFolder, "schema.sql");
@@ -48,11 +51,15 @@ namespace FixFlow
             using (var connection = GetConnection())
             using (var command = connection.CreateCommand())
             {
-                command.CommandText = File.ReadAllText(schemaPath);
+                command.CommandText = File.ReadAllText(schemaPath) + @"
+                    CREATE TABLE IF NOT EXISTS AppMetadata (
+                        [Key] TEXT PRIMARY KEY,
+                        [Value] TEXT NOT NULL
+                    );";
                 command.ExecuteNonQuery();
             }
 
-            SeedSampleData();
+            SeedSampleData(allowInitialSeed: !databaseAlreadyExisted);
         }
 
         // Deletes the database file so it is rebuilt (with demo data) on next start.
@@ -96,10 +103,24 @@ namespace FixFlow
 
         // ---------- Demo data (only when the database is empty) ----------
 
-        private static void SeedSampleData()
+        private static void SeedSampleData(bool allowInitialSeed)
         {
+            // This marker survives even if users delete every customer later.
+            using (var connection = GetConnection())
+            using (var check = connection.CreateCommand())
+            {
+                check.CommandText = "SELECT COUNT(*) FROM AppMetadata WHERE [Key] = 'SampleDataSeeded';";
+                if (Convert.ToInt32(check.ExecuteScalar()) > 0) return;
+            }
+
             var customers = new CustomerRepository();
-            if (customers.GetAll().Count > 0) return;
+            // Existing user data means this is an older database; do not mix demo data into it.
+            // An existing but empty database may mean the user intentionally deleted all records.
+            if (!allowInitialSeed || customers.GetAll().Count > 0)
+            {
+                MarkSampleDataSeeded();
+                return;
+            }
 
             var devices = new DeviceRepository();
             var repairs = new RepairRepository();
@@ -138,6 +159,17 @@ namespace FixFlow
             repairs.UpdateStatus(j3, "Completed");
             payments.Add(new Payment(j3, 4300m, DateTime.Today.AddDays(-3), "GCash"));
             repairs.UpdateStatus(j3, "Released");
+
+            MarkSampleDataSeeded();
+        }
+
+        private static void MarkSampleDataSeeded()
+        {
+            using var connection = GetConnection();
+            using var command = connection.CreateCommand();
+            command.CommandText = @"INSERT OR REPLACE INTO AppMetadata ([Key], [Value])
+                                    VALUES ('SampleDataSeeded', '1');";
+            command.ExecuteNonQuery();
         }
     }
 }
