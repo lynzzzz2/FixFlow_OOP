@@ -61,6 +61,47 @@ namespace FixFlow
         public static bool IsConstraintError(SqlException ex) =>
             ex.Number == 547 || ex.Number == 2627 || ex.Number == 2601;
 
+        // Tables whose IDENTITY counters are tidied up after a delete.
+        // (Technicians are left alone: they are fixed data, not user-deleted.)
+        private static readonly (string Table, string Column)[] IdentityTables =
+        {
+            ("Payments", "PaymentID"),
+            ("RepairDetails", "DetailID"),
+            ("RepairJobs", "RepairID"),
+            ("Devices", "DeviceID"),
+            ("Customers", "CustomerID")
+        };
+
+        // SQL Server never reuses IDENTITY numbers after a delete, so new records would keep
+        // counting up (5, 6, 7...). This moves each counter back to the highest ID still in use:
+        // an empty table restarts at 1, otherwise it continues from MAX + 1. It can never create
+        // a duplicate because it only moves down to MAX. Tables that were never used are skipped
+        // (reseeding those to 0 would make their first ID 0). Table and column names are fixed
+        // constants above, never user input. A failure is ignored on purpose: the delete itself
+        // already succeeded, and the IDs would simply keep counting up.
+        public static void ResyncIdentities(SqlConnection connection)
+        {
+            foreach (var (table, column) in IdentityTables)
+            {
+                try
+                {
+                    using var command = connection.CreateCommand();
+                    command.CommandText = $@"
+                        IF EXISTS (SELECT 1 FROM sys.identity_columns
+                                   WHERE object_id = OBJECT_ID(N'dbo.{table}') AND last_value IS NOT NULL)
+                        BEGIN
+                            DECLARE @max INT = ISNULL((SELECT MAX({column}) FROM dbo.{table}), 0);
+                            DBCC CHECKIDENT (N'dbo.{table}', RESEED, @max) WITH NO_INFOMSGS;
+                        END";
+                    command.ExecuteNonQuery();
+                }
+                catch (SqlException)
+                {
+                    // Not critical; skip this table.
+                }
+            }
+        }
+
         // Returns the bill (labor + parts) and total payments of a repair job, in cents.
         public static (long TotalCents, long PaidCents) GetBillCents(
             SqlConnection connection, int repairId, SqlTransaction? transaction = null)

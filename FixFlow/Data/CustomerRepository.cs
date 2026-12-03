@@ -66,6 +66,8 @@ namespace FixFlow
                 throw new InvalidOperationException(
                     "This customer cannot be deleted because other records depend on them.");
             }
+
+            DatabaseHelper.ResyncIdentities(connection);
         }
 
         // Deletes a customer AND all of their devices in one transaction.
@@ -119,6 +121,7 @@ namespace FixFlow
                 }
 
                 transaction.Commit();
+                DatabaseHelper.ResyncIdentities(connection);
             }
             catch (SqlException ex) when (DatabaseHelper.IsConstraintError(ex))
             {

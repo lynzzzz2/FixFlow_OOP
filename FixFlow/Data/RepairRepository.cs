@@ -136,6 +136,7 @@ namespace FixFlow
             }
 
             transaction.Commit();
+            DatabaseHelper.ResyncIdentities(connection);
         }
 
         public RepairJob? GetById(int repairId)
