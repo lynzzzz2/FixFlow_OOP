@@ -84,6 +84,54 @@ namespace FixFlow
             }
         }
 
+        // Deletes a customer AND all of their devices in one transaction.
+        // Refuses if any of those devices has repair jobs (keeps billing history safe).
+        public void DeleteWithDevices(int customerId)
+        {
+            if (customerId <= 0) throw new ArgumentException("Select a customer to delete.");
+
+            using var connection = DatabaseHelper.GetConnection();
+            using var transaction = connection.BeginTransaction();
+
+            try
+            {
+                using (var check = connection.CreateCommand())
+                {
+                    check.Transaction = transaction;
+                    check.CommandText = @"SELECT COUNT(*) FROM RepairJobs r
+                                  JOIN Devices d ON d.DeviceID = r.DeviceID
+                                  WHERE d.CustomerID = @id;";
+                    check.Parameters.AddWithValue("@id", customerId);
+                    if (Convert.ToInt32(check.ExecuteScalar()) > 0)
+                        throw new InvalidOperationException(
+                            "This customer cannot be deleted because one or more of their devices have repair jobs.");
+                }
+
+                using (var devices = connection.CreateCommand())
+                {
+                    devices.Transaction = transaction;
+                    devices.CommandText = "DELETE FROM Devices WHERE CustomerID = @id;";
+                    devices.Parameters.AddWithValue("@id", customerId);
+                    devices.ExecuteNonQuery();
+                }
+
+                using (var customer = connection.CreateCommand())
+                {
+                    customer.Transaction = transaction;
+                    customer.CommandText = "DELETE FROM Customers WHERE CustomerID = @id;";
+                    customer.Parameters.AddWithValue("@id", customerId);
+                    customer.ExecuteNonQuery();
+                }
+
+                transaction.Commit();
+            }
+            catch (SqlException ex) when (DatabaseHelper.IsConstraintError(ex))
+            {
+                throw new InvalidOperationException(
+                    "This customer cannot be deleted because other records depend on them.");
+            }
+        }
+
         public Device? GetById(int deviceId)
         {
             using var connection = DatabaseHelper.GetConnection();

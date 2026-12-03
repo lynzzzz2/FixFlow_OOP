@@ -143,16 +143,18 @@ namespace FixFlow
                 if (!int.TryParse(txtCustomerID.Text, out int id))
                     throw new ArgumentException("Please select a customer first.");
 
-                DialogResult answer = MessageBox.Show(
-                    "Are you sure you want to delete this customer?",
-                    "Confirm Delete",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+                int deviceCount = new DeviceRepository().GetByCustomer(id).Count;
+                string message = deviceCount > 0
+                    ? $"This customer has {deviceCount} registered device(s).\n\nDelete the customer AND all their devices?"
+                    : "Are you sure you want to delete this customer?";
+
+                DialogResult answer = MessageBox.Show(message, "Confirm Delete",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
                 if (answer != DialogResult.Yes)
                     return;
 
-                _repository.Delete(id);
+                _repository.DeleteWithDevices(id);
 
                 MessageBox.Show("Customer deleted successfully.",
                     "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);

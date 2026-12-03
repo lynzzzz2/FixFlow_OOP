@@ -68,6 +68,65 @@ namespace FixFlow
             }
         }
 
+        // Deletes a customer AND all of their devices in one transaction.
+        // Also deletes the repair jobs, repair details and payments of those devices.
+        public void DeleteWithDevices(int customerId)
+        {
+            if (customerId <= 0) throw new ArgumentException("Select a customer to delete.");
+
+            using var connection = DatabaseHelper.GetConnection();
+            using var transaction = connection.BeginTransaction();
+
+            try
+            {
+                // Remove the repair history of every device this customer owns
+                // (payments -> repair details -> repair jobs), then the devices.
+                string[] historySql =
+                {
+                    @"DELETE FROM Payments WHERE RepairID IN
+                        (SELECT r.RepairID FROM RepairJobs r JOIN Devices d ON d.DeviceID = r.DeviceID
+                         WHERE d.CustomerID = @id);",
+                    @"DELETE FROM RepairDetails WHERE RepairID IN
+                        (SELECT r.RepairID FROM RepairJobs r JOIN Devices d ON d.DeviceID = r.DeviceID
+                         WHERE d.CustomerID = @id);",
+                    @"DELETE FROM RepairJobs WHERE DeviceID IN
+                        (SELECT DeviceID FROM Devices WHERE CustomerID = @id);"
+                };
+
+                foreach (string sql in historySql)
+                {
+                    using var history = connection.CreateCommand();
+                    history.Transaction = transaction;
+                    history.CommandText = sql;
+                    history.Parameters.AddWithValue("@id", customerId);
+                    history.ExecuteNonQuery();
+                }
+
+                using (var devices = connection.CreateCommand())
+                {
+                    devices.Transaction = transaction;
+                    devices.CommandText = "DELETE FROM Devices WHERE CustomerID = @id;";
+                    devices.Parameters.AddWithValue("@id", customerId);
+                    devices.ExecuteNonQuery();
+                }
+
+                using (var customer = connection.CreateCommand())
+                {
+                    customer.Transaction = transaction;
+                    customer.CommandText = "DELETE FROM Customers WHERE CustomerID = @id;";
+                    customer.Parameters.AddWithValue("@id", customerId);
+                    customer.ExecuteNonQuery();
+                }
+
+                transaction.Commit();
+            }
+            catch (SqlException ex) when (DatabaseHelper.IsConstraintError(ex))
+            {
+                throw new InvalidOperationException(
+                    "This customer cannot be deleted because other records depend on them.");
+            }
+        }
+
         public Customer? GetById(int customerId)
         {
             using var connection = DatabaseHelper.GetConnection();
